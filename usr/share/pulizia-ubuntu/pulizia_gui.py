@@ -6,6 +6,11 @@ import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
 import subprocess, threading, os, shutil, tempfile, glob, queue, json
 from datetime import datetime
+try:
+    import clamdpy
+    CLAMAV_AVAILABLE = True
+except ImportError:
+    CLAMAV_AVAILABLE = False
 
 APP_NAME = "Pulizia Ubuntu"
 APP_VERSION = "5.3"
@@ -356,6 +361,26 @@ TRANSLATIONS = {
         "disk_total": "TOTALE",
         "disk_close": "Chiudi",
         "disk_done": "Analisi completata. Directory più grandi in cima.",
+        "menu_clamav": "🛡️  Scansione Antivirus",
+        "clamav_title": "🛡️ Scansione Antivirus (ClamAV)",
+        "clamav_choose": "Cosa vuoi scansionare?",
+        "clamav_file": "📄 File singolo",
+        "clamav_dir": "📁 Cartella specifica",
+        "clamav_home": "🏠 Intera Home",
+        "clamav_cancel": "Annulla",
+        "clamav_scanning": "Scansione in corso...",
+        "clamav_scan_path": "Percorso: {0}",
+        "clamav_scanned": "File scansionati: {0}",
+        "clamav_results_title": "🛡️ Risultati Scansione",
+        "clamav_no_infected": "✅ Nessun virus rilevato.",
+        "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
+        "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
+        "clamav_confirm_home": "Scansionare l'intera home ({0})?\nPotrebbe richiedere molto tempo.",
+        "clamav_close": "Chiudi",
+        "clamav_copy": "📋 Copia Report",
+        "clamav_copied": "Report copiato negli appunti.",
+        "clamav_no_path": "Nessun percorso selezionato.",
+        "clamav_path_not_exists": "Il percorso non esiste: {0}",        
     },
     "en": {
         "app_title": "🧹 System Cleanup",
@@ -605,6 +630,26 @@ TRANSLATIONS = {
         "disk_total": "TOTAL",
         "disk_close": "Close",
         "disk_done": "Analysis complete. Largest directories on top.",
+        "menu_clamav": "🛡️  Scansione Antivirus",
+        "clamav_title": "🛡️ Scansione Antivirus (ClamAV)",
+        "clamav_choose": "Cosa vuoi scansionare?",
+        "clamav_file": "📄 File singolo",
+        "clamav_dir": "📁 Cartella specifica",
+        "clamav_home": "🏠 Intera Home",
+        "clamav_cancel": "Annulla",
+        "clamav_scanning": "Scansione in corso...",
+        "clamav_scan_path": "Percorso: {0}",
+        "clamav_scanned": "File scansionati: {0}",
+        "clamav_results_title": "🛡️ Risultati Scansione",
+        "clamav_no_infected": "✅ Nessun virus rilevato.",
+        "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
+        "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
+        "clamav_confirm_home": "Scansionare l'intera home ({0})?\nPotrebbe richiedere molto tempo.",
+        "clamav_close": "Chiudi",
+        "clamav_copy": "📋 Copia Report",
+        "clamav_copied": "Report copiato negli appunti.",
+        "clamav_no_path": "Nessun percorso selezionato.",
+        "clamav_path_not_exists": "Il percorso non esiste: {0}",        
     },
 }
 
@@ -1072,7 +1117,11 @@ class PuliziaApp:
         self.menu_tools.add_command(
             label=_("menu_shred"),
             command=self.apri_shred)
-
+        self.menu_tools.add_separator()
+        self.menu_tools.add_command(
+            label=_("menu_clamav"),
+            command=self.apri_scansione_clamav)
+        
         # --- Esegui Pulizia (pulsante principale) ---
         self.btn_esegui = tk.Button(
             frame_btn, text=_("btn_run"),
@@ -2849,6 +2898,267 @@ class PuliziaApp:
         tk.Button(win, text=_("disk_close"), font=("Ubuntu", 10, "bold"),
                   bg="#7f8c8d", fg="white", relief="flat", width=14,
                   cursor="hand2", command=win.destroy).pack(pady=10)
+
+    # ------------------------------------------------------------------
+    # CLAMAV - SCANSIONE ANTIVIRUS
+    # ------------------------------------------------------------------
+    def apri_scansione_clamav(self):
+        """Mostra un popup per scegliere cosa scansionare."""
+        if not CLAMAV_AVAILABLE:
+            messagebox.showerror(
+                _("error_title"),
+                "La libreria clamdpy non è installata.\n\n"
+                "Esegui: pip install clamdpy\n"
+                "(nell'ambiente virtuale dell'applicazione)")
+            return
+
+        win = tk.Toplevel(self.root)
+        win.title(_("clamav_title"))
+        win.geometry("420x280")
+        win.configure(bg=T("bg"))
+        win.transient(self.root)
+        win.grab_set()
+        win.resizable(False, False)
+        win.update_idletasks()
+        self.root.update_idletasks()
+        rx = self.root.winfo_rootx()
+        ry = self.root.winfo_rooty()
+        rw = self.root.winfo_width()
+        rh = self.root.winfo_height()
+        ww = win.winfo_reqwidth()
+        wh = win.winfo_reqheight()
+        x = rx + (rw - ww) // 2
+        y = ry + (rh - wh) // 2
+        win.geometry(f"+{x}+{y}")
+
+        tk.Label(win, text=_("clamav_title"),
+                 font=("Ubuntu", 14, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(15, 10))
+        tk.Label(win, text=_("clamav_choose"),
+                 font=("Ubuntu", 11),
+                 bg=T("bg"), fg=T("fg")).pack(pady=5)
+
+        frame_btn = tk.Frame(win, bg=T("bg"))
+        frame_btn.pack(pady=10)
+
+        def scan_file():
+            win.destroy()
+            percorso = filedialog.askopenfilename(title=_("clamav_file"))
+            if percorso:
+                self._avvia_scansione(percorso)
+
+        def scan_dir():
+            win.destroy()
+            percorso = filedialog.askdirectory(title=_("clamav_dir"))
+            if percorso:
+                self._avvia_scansione(percorso)
+
+        def scan_home():
+            win.destroy()
+            home = os.path.expanduser("~")
+            if messagebox.askyesno(_("confirm_title"),
+                                   _("clamav_confirm_home", home)):
+                self._avvia_scansione(home)
+
+        tk.Button(frame_btn, text=_("clamav_file"),
+                  font=("Ubuntu", 10, "bold"),
+                  bg="#3498db", fg="white", relief="flat",
+                  cursor="hand2", width=25, height=1,
+                  command=scan_file).pack(pady=4)
+        tk.Button(frame_btn, text=_("clamav_dir"),
+                  font=("Ubuntu", 10, "bold"),
+                  bg="#3498db", fg="white", relief="flat",
+                  cursor="hand2", width=25, height=1,
+                  command=scan_dir).pack(pady=4)
+        tk.Button(frame_btn, text=_("clamav_home"),
+                  font=("Ubuntu", 10, "bold"),
+                  bg="#3498db", fg="white", relief="flat",
+                  cursor="hand2", width=25, height=1,
+                  command=scan_home).pack(pady=4)
+
+        tk.Button(win, text=_("clamav_cancel"),
+                  font=("Ubuntu", 10),
+                  bg="#7f8c8d", fg="white", relief="flat",
+                  cursor="hand2", width=15,
+                  command=win.destroy).pack(pady=10)
+
+    def _avvia_scansione(self, percorso):
+        """Avvia la scansione in un thread separato con popup di progresso."""
+        if not os.path.exists(percorso):
+            messagebox.showerror(_("error_title"),
+                                 _("clamav_path_not_exists", percorso))
+            return
+
+        # Crea popup di progresso (simile a quello della pulizia)
+        win = tk.Toplevel(self.root)
+        win.title(_("clamav_scanning"))
+        win.geometry("500x180")
+        win.configure(bg=T("bg"))
+        win.transient(self.root)
+        win.grab_set()
+        win.resizable(False, False)
+        win.protocol("WM_DELETE_WINDOW", lambda: None)
+        win.update_idletasks()
+        self.root.update_idletasks()
+        rx = self.root.winfo_rootx()
+        ry = self.root.winfo_rooty()
+        rw = self.root.winfo_width()
+        rh = self.root.winfo_height()
+        ww = win.winfo_reqwidth()
+        wh = win.winfo_reqheight()
+        x = rx + (rw - ww) // 2
+        y = ry + (rh - wh) // 2
+        win.geometry(f"+{x}+{y}")
+
+        tk.Label(win, text=_("clamav_scanning"),
+                 font=("Ubuntu", 14, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(15, 5))
+        tk.Label(win, text=_("clamav_scan_path", percorso),
+                 font=("Ubuntu", 9),
+                 bg=T("bg"), fg=T("fg_muted"),
+                 wraplength=460).pack(pady=(0, 5))
+
+        lbl_count = tk.Label(win, text=_("clamav_scanned", 0),
+                             font=("Ubuntu", 11, "bold"),
+                             bg=T("bg"), fg=T("accent"))
+        lbl_count.pack(pady=10)
+
+        progress = ttk.Progressbar(win, orient="horizontal",
+                                   length=420, mode="indeterminate")
+        progress.pack(pady=10, padx=30, fill=tk.X)
+        progress.start(10)
+
+        # Thread worker
+        def worker():
+            try:
+                # Connessione a clamd
+                try:
+                    cd = clamdpy.ClamdUnixSocket(path="/var/run/clamav/clamd.ctl")
+                    cd.ping()
+                except Exception as e:
+                    self.root.after(0, lambda: (
+                        win.destroy(),
+                        messagebox.showerror(_("error_title"),
+                                             _("clamav_error_conn", str(e)))
+                    ))
+                    return
+
+                infected = []
+                count = 0
+
+                def scan_recursive(target):
+                    nonlocal count
+                    if os.path.isfile(target):
+                        try:
+                            res = cd.scan_file(target)
+                            count += 1
+                            if res and target in res:
+                                status, virus = res[target]
+                                if status == 'FOUND':
+                                    infected.append((target, virus))
+                            if count % 50 == 0:
+                                self.root.after(0, lambda c=count: lbl_count.config(
+                                    text=_("clamav_scanned", c)))
+                        except Exception:
+                            pass
+                    elif os.path.isdir(target):
+                        try:
+                            for entry in os.listdir(target):
+                                scan_recursive(os.path.join(target, entry))
+                        except PermissionError:
+                            pass
+
+                # Se il percorso è un file, chiama direttamente
+                if os.path.isfile(percorso):
+                    scan_recursive(percorso)
+                else:
+                    # Per directory, usa os.walk per evitare ricorsione profonda
+                    for root_dir, dirs, files in os.walk(percorso):
+                        # Evita link simbolici
+                        dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(root_dir, d))]
+                        for f in files:
+                            scan_recursive(os.path.join(root_dir, f))
+
+                self.root.after(0, lambda: (
+                    win.destroy(),
+                    self._mostra_risultati_clamav(infected, count, percorso)
+                ))
+            except Exception as e:
+                self.root.after(0, lambda: (
+                    win.destroy(),
+                    messagebox.showerror(_("error_title"), str(e))
+                ))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _mostra_risultati_clamav(self, infected, count, percorso):
+        """Mostra il popup con i risultati della scansione."""
+        win = tk.Toplevel(self.root)
+        win.title(_("clamav_results_title"))
+        win.geometry("650x480")
+        win.configure(bg=T("bg"))
+        win.transient(self.root)
+        win.update_idletasks()
+        self.root.update_idletasks()
+        rx = self.root.winfo_rootx()
+        ry = self.root.winfo_rooty()
+        rw = self.root.winfo_width()
+        rh = self.root.winfo_height()
+        ww = win.winfo_reqwidth()
+        wh = win.winfo_reqheight()
+        x = rx + (rw - ww) // 2
+        y = ry + (rh - wh) // 2
+        win.geometry(f"+{x}+{y}")
+
+        tk.Label(win, text=_("clamav_results_title"),
+                 font=("Ubuntu", 15, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 5))
+        tk.Label(win, text=_("clamav_scanned", count),
+                 font=("Ubuntu", 10),
+                 bg=T("bg"), fg=T("fg_muted")).pack()
+        tk.Label(win, text=_("clamav_scan_path", percorso),
+                 font=("Ubuntu", 9),
+                 bg=T("bg"), fg=T("fg_muted"),
+                 wraplength=600).pack(pady=(0, 10))
+
+        frame_txt = tk.Frame(win, bg=T("bg"))
+        frame_txt.pack(fill=tk.BOTH, expand=True, padx=15, pady=5)
+
+        txt = scrolledtext.ScrolledText(
+            frame_txt, wrap=tk.WORD, font=("Ubuntu Mono", 9),
+            bg=T("bg_text"), fg=T("fg"),
+            insertbackground=T("fg"), relief="flat", height=15)
+        txt.pack(fill=tk.BOTH, expand=True)
+
+        if infected:
+            txt.insert(tk.END, _("clamav_infected", len(infected)) + "\n\n", "warning")
+            for filepath, virus in infected:
+                txt.insert(tk.END, f"• {filepath}\n  → {virus}\n\n")
+        else:
+            txt.insert(tk.END, _("clamav_no_infected"), "ok")
+
+        txt.tag_config("warning", foreground=T("error"), font=("Ubuntu", 10, "bold"))
+        txt.tag_config("ok", foreground=T("success"), font=("Ubuntu", 10, "bold"))
+        txt.config(state=tk.DISABLED)
+
+        frame_btn = tk.Frame(win, bg=T("bg"))
+        frame_btn.pack(pady=10)
+
+        def copia():
+            win.clipboard_clear()
+            win.clipboard_append(txt.get("1.0", tk.END))
+            messagebox.showinfo(_("confirm_title"), _("clamav_copied"))
+
+        tk.Button(frame_btn, text=_("clamav_copy"),
+                  font=("Ubuntu", 10, "bold"),
+                  bg="#8e44ad", fg="white", relief="flat",
+                  cursor="hand2", width=15,
+                  command=copia).pack(side=tk.LEFT, padx=5)
+        tk.Button(frame_btn, text=_("clamav_close"),
+                  font=("Ubuntu", 10, "bold"),
+                  bg="#7f8c8d", fg="white", relief="flat",
+                  cursor="hand2", width=15,
+                  command=win.destroy).pack(side=tk.LEFT, padx=5)
 
     # ------------------------------------------------------------------
     # STATISTICHE STORICHE
