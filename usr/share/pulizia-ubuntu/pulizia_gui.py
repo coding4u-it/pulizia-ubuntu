@@ -3050,12 +3050,10 @@ class PuliziaApp:
                     nonlocal count
                     if os.path.isfile(target):
                         try:
-                            res = cd.scan_file(target)
-                            count += 1
-                            if res and target in res:
-                                status, virus = res[target]
-                                if status == 'FOUND':
-                                    infected.append((target, virus))
+                            with open(target, 'rb') as f:
+                                res = cd.instream(f)
+                            if res and res.status == 'FOUND':
+                                infected.append((target, res.reason or 'Virus rilevato'))
                             if count % 50 == 0:
                                 self.root.after(0, lambda c=count: lbl_count.config(
                                     text=_("clamav_scanned", c)))
