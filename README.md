@@ -90,6 +90,17 @@ sudo gdebi pulizia-ubuntu-5.0.deb
 pulizia-ubuntu
 ```
 
+### Standalone executable (Ubuntu 22.04+ amd64)
+
+Download `pulizia-ubuntu-linux-x86_64` from the [releases page](https://github.com/coding4u-it/pulizia-ubuntu/releases/latest), then run it:
+
+```bash
+chmod +x pulizia-ubuntu-linux-x86_64
+./pulizia-ubuntu-linux-x86_64
+```
+
+The executable bundles Python and the application's Python libraries, including `clamdpy`; Python or `pip` do not need to be installed separately. Maintenance operations still use Ubuntu's system tools, and antivirus scanning also requires the ClamAV daemon and its signatures.
+
 ### From source
 
 ```bash
@@ -98,7 +109,10 @@ git clone https://github.com/coding4u-it/pulizia-ubuntu.git
 cd pulizia-ubuntu
 
 # Install dependencies
-sudo apt install python3-tk python3-pil python3-matplotlib libnotify-bin -y
+sudo apt install python3-tk python3-venv libnotify-bin -y
+python3 -m venv .venv
+. .venv/bin/activate
+pip install Pillow matplotlib clamdpy
 
 # Launch the application
 python3 usr/share/pulizia-ubuntu/pulizia_gui.py

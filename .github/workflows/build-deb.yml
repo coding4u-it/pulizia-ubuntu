@@ -1,4 +1,4 @@
-name: Build .deb
+name: Build release assets
 
 on:
   push:
@@ -11,29 +11,40 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev
-          pip install Pillow
+          sudo apt-get install -y dpkg-dev python3-tk python3-venv
+          python3 -m venv .build-venv
+          .build-venv/bin/python -m pip install --upgrade pip
+          .build-venv/bin/python -m pip install -r requirements-build.txt
 
       - name: Generate icons
         run: |
           if [ -f crea_icona.py ]; then
-            python3 crea_icona.py
+            .build-venv/bin/python crea_icona.py
           fi
           ls -la icona*.png || true
+
+      - name: Build standalone executable
+        run: |
+          .build-venv/bin/pyinstaller \
+            --noconfirm \
+            --clean \
+            --onefile \
+            --windowed \
+            --name pulizia-ubuntu-linux-x86_64 \
+            --add-data "$PWD/icona.png:." \
+            --collect-all matplotlib \
+            --collect-all clamdpy \
+            usr/share/pulizia-ubuntu/pulizia_gui.py
+          test -x dist/pulizia-ubuntu-linux-x86_64
 
       - name: Detect version
         id: version
@@ -55,10 +66,15 @@ jobs:
           mkdir -p "$BUILD/usr/share/applications"
           mkdir -p "$BUILD/usr/share/icons/hicolor"/{16x16,32x32,48x48,64x64,128x128,256x256}/apps
           mkdir -p "$BUILD/usr/share/doc/$NAME"
+          mkdir -p "$BUILD/usr/share/pulizia-ubuntu/vendor"
 
           cp usr/share/pulizia-ubuntu/pulizia_gui.py "$BUILD/usr/share/pulizia-ubuntu/"
           chmod 644 "$BUILD/usr/share/pulizia-ubuntu/pulizia_gui.py"
           cp icona.png "$BUILD/usr/share/pulizia-ubuntu/" 2>/dev/null || true
+          .build-venv/bin/python -m pip install \
+            --no-deps \
+            --target "$BUILD/usr/share/pulizia-ubuntu/vendor" \
+            clamdpy==0.2.0
 
           for size in 16 32 48 64 128 256; do
             if [ -f "icona_${size}.png" ]; then
@@ -68,6 +84,7 @@ jobs:
 
           cat > "$BUILD/usr/bin/$NAME" << 'EOF'
           #!/bin/bash
+          export PYTHONPATH="/usr/share/pulizia-ubuntu/vendor${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 /usr/share/pulizia-ubuntu/pulizia_gui.py "$@"
           EOF
           chmod 755 "$BUILD/usr/bin/$NAME"
@@ -131,12 +148,14 @@ jobs:
       - name: Upload .deb as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pulizia-ubuntu-deb
-          path: pulizia-ubuntu-*.deb
+          name: pulizia-ubuntu-release-assets
+          path: |
+            pulizia-ubuntu-*.deb
+            dist/pulizia-ubuntu-linux-x86_64
 
       - name: Upload .deb to release
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          gh release upload ${{ github.ref_name }} pulizia-ubuntu-*.deb --clobber
+          gh release upload ${{ github.ref_name }} pulizia-ubuntu-*.deb dist/pulizia-ubuntu-linux-x86_64 --clobber
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

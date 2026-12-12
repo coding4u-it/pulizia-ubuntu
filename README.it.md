@@ -90,6 +90,17 @@ sudo gdebi pulizia-ubuntu-5.0.deb
 pulizia-ubuntu
 ```
 
+### Eseguibile autonomo (Ubuntu 22.04+ amd64)
+
+Scarica `pulizia-ubuntu-linux-x86_64` dalla [pagina delle release](https://github.com/coding4u-it/pulizia-ubuntu/releases/latest), poi avvialo:
+
+```bash
+chmod +x pulizia-ubuntu-linux-x86_64
+./pulizia-ubuntu-linux-x86_64
+```
+
+L'eseguibile include Python e le librerie Python dell'applicazione, compresa `clamdpy`: non serve installare Python o usare `pip`. Le operazioni di manutenzione continuano a usare i normali strumenti di Ubuntu; la scansione antivirus richiede inoltre il demone ClamAV attivo e le sue definizioni.
+
 ### Da sorgente
 
 ```bash
@@ -98,7 +109,10 @@ git clone https://github.com/coding4u-it/pulizia-ubuntu.git
 cd pulizia-ubuntu
 
 # Installa le dipendenze
-sudo apt install python3-tk python3-pil python3-matplotlib libnotify-bin -y
+sudo apt install python3-tk python3-venv libnotify-bin -y
+python3 -m venv .venv
+. .venv/bin/activate
+pip install Pillow matplotlib clamdpy
 
 # Avvia l'applicazione
 python3 usr/share/pulizia-ubuntu/pulizia_gui.py

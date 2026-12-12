@@ -15,17 +15,6 @@ try:
 except ImportError:
     CLAMAV_AVAILABLE = False
 
-try:
-    import clamdpy
-    CLAMAV_AVAILABLE = True
-except ImportError:
-    CLAMAV_AVAILABLE = False
-try:
-    import clamdpy
-    CLAMAV_AVAILABLE = True
-except ImportError:
-    CLAMAV_AVAILABLE = False
-
 APP_NAME = "Pulizia Ubuntu"
 APP_VERSION = "5.6"
 LOG_FILE = os.path.join(tempfile.gettempdir(), "pulizia_ubuntu_debug.log")
@@ -389,6 +378,7 @@ TRANSLATIONS = {
         "clamav_no_infected": "✅ Nessun virus rilevato.",
         "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
         "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
+        "clamav_library_missing": "La libreria clamdpy non è disponibile.\nSe hai scaricato l'eseguibile, scarica di nuovo la release completa. Se esegui da sorgente, installa clamdpy nell'ambiente Python usato per avviare l'app.",
         "clamav_confirm_home": "Scansionare l'intera home ({0})?\nPotrebbe richiedere molto tempo.",
         "clamav_close": "Chiudi",
         "clamav_copy": "📋 Copia Report",
@@ -658,6 +648,7 @@ TRANSLATIONS = {
         "clamav_no_infected": "✅ Nessun virus rilevato.",
         "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
         "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
+        "clamav_library_missing": "The clamdpy library is unavailable.\nIf you downloaded the executable, download the complete release again. If running from source, install clamdpy in the Python environment used to launch the app.",
         "clamav_confirm_home": "Scansionare l'intera home ({0})?\nPotrebbe richiedere molto tempo.",
         "clamav_close": "Chiudi",
         "clamav_copy": "📋 Copia Report",
@@ -2921,9 +2912,7 @@ class PuliziaApp:
         if not CLAMAV_AVAILABLE:
             messagebox.showerror(
                 _("error_title"),
-                "La libreria clamdpy non è installata.\n\n"
-                "Esegui: pip install clamdpy\n"
-                "(nell'ambiente virtuale dell'applicazione)")
+                _("clamav_library_missing"))
             return
 
         win = tk.Toplevel(self.root)
