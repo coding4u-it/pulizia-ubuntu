@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulizia Ubuntu v2.5 - Pulizia APT avanzata."""
+"""Pulizia Ubuntu v5.5 - Pulizia APT avanzata."""
 
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
