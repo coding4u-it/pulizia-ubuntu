@@ -6,7 +6,7 @@
 
 ![Anteprima](https://raw.githubusercontent.com/coding4u-it/pulizia-ubuntu/main/screenshot.png)
 
-[![Version](https://img.shields.io/badge/version-5.1-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
+[![Version](https://img.shields.io/badge/version-5.5-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/coding4u-it/pulizia-ubuntu/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)](https://ubuntu.com/)
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
@@ -262,6 +262,11 @@ Vedi [CONTRIBUTING.md](CONTRIBUTING.md) per le linee guida.
 ## 📝 Changelog
 
 Vedi [CHANGELOG.md](CHANGELOG.md) per la storia delle versioni.
+
+### v5.5 (in sviluppo)
+- 🛡️ **Scansione Antivirus (ClamAV)**: scansiona file, cartelle o l'intera home
+- Integrazione con il demone `clamd` tramite libreria `clamdpy`
+- Report dettagliato con file infetti e firme virali
 
 ### v5.0 (2026-10-05)
 - 💻 Pulizia cache sviluppatori (pip, npm, yarn, cargo, gem, composer, go)
