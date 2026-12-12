@@ -293,9 +293,10 @@ TRANSLATIONS = {
         "menu_exit": "✖  Esci",
         "credits_title": "Crediti",
         "credits_version": "Versione",
-        "credits_developer": "Sviluppatore: in4matika",
+        "credits_developer": "Sviluppatore: coding4u-it",
         "credits_repository": "Repository GitHub",
-        "credits_website": "Sito web",
+        "credits_website_in4matika": "Sito web in4matika",
+        "credits_website_coding4u": "Sito web coding4u",
         "browser_open_error": "Impossibile aprire il link nel browser.",
         "menu_home": "🏠  Panoramica",
         "home_title": "Benvenuto in Pulizia Ubuntu",
@@ -601,9 +602,10 @@ TRANSLATIONS = {
         "menu_exit": "✖  Exit",
         "credits_title": "Credits",
         "credits_version": "Version",
-        "credits_developer": "Developer: in4matika",
+        "credits_developer": "Developer: coding4u-it",
         "credits_repository": "GitHub repository",
-        "credits_website": "Website",
+        "credits_website_in4matika": "in4matika website",
+        "credits_website_coding4u": "coding4u website",
         "browser_open_error": "Unable to open the link in a browser.",
         "menu_home": "🏠  Overview",
         "home_title": "Welcome to Ubuntu Cleanup",
@@ -3699,7 +3701,10 @@ class PuliziaApp:
         for label, url in (
                 (_("credits_repository"),
                  "https://github.com/coding4u-it/pulizia-ubuntu"),
-                (_("credits_website"), "https://in4matika.helioho.st")):
+                (_("credits_website_in4matika"),
+                 "https://in4matika.helioho.st"),
+                (_("credits_website_coding4u"),
+                 "https://coding4u.altervista.org")):
             link = tk.Label(
                 win, text=label, font=("Ubuntu", 10, "underline"),
                 bg=T("bg"), fg=T("accent"), cursor="hand2")
