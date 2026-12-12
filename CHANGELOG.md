@@ -9,6 +9,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 - `clamdpy` viene installata in un ambiente virtuale privato durante l'installazione del pacchetto, senza accesso alla rete.
 - Il launcher usa il Python dell'ambiente virtuale dell'applicazione.
 
+## [5.6.2] - 2026-12-12
+
+### Corretto
+- La scansione antivirus mostra i file esaminati, gli elementi saltati e il file attualmente in corso.
+- Aumentata la dimensione dei blocchi inviati a ClamAV per ridurre l'overhead durante la scansione.
+
 ## [5.2] - 2026-11-05
 
 ### Aggiunto

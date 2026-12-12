@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulizia Ubuntu v5.6 - Pulizia APT avanzata."""
+"""Pulizia Ubuntu v5.6.2 - Pulizia APT avanzata."""
 
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
@@ -8,15 +8,17 @@ import subprocess, threading, os, shutil, tempfile, glob, queue, json
 from datetime import datetime
 import sys
 import os
+import time
 
 try:
     import clamdpy
+    from clamdpy.exceptions import ResponseError as ClamdResponseError
     CLAMAV_AVAILABLE = True
 except ImportError:
     CLAMAV_AVAILABLE = False
 
 APP_NAME = "Pulizia Ubuntu"
-APP_VERSION = "5.6.1"
+APP_VERSION = "5.6.2"
 LOG_FILE = os.path.join(tempfile.gettempdir(), "pulizia_ubuntu_debug.log")
 STATS_FILE = os.path.expanduser("~/.local/share/pulizia-ubuntu/stats.json")
 
@@ -374,8 +376,10 @@ TRANSLATIONS = {
         "clamav_scanning": "Scansione in corso...",
         "clamav_scan_path": "Percorso: {0}",
         "clamav_scanned": "File scansionati: {0}",
+        "clamav_current_file": "File in scansione: {0}",
+        "clamav_skipped": "Elementi non scansionati: {0}",
         "clamav_results_title": "🛡️ Risultati Scansione",
-        "clamav_no_infected": "✅ Nessun virus rilevato.",
+        "clamav_no_infected": "✅ Nessun virus rilevato tra i file scansionati.",
         "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
         "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
         "clamav_library_missing": "La libreria clamdpy non è disponibile.\nSe hai scaricato l'eseguibile, scarica di nuovo la release completa. Se esegui da sorgente, installa clamdpy nell'ambiente Python usato per avviare l'app.",
@@ -643,9 +647,11 @@ TRANSLATIONS = {
         "clamav_cancel": "Annulla",
         "clamav_scanning": "Scansione in corso...",
         "clamav_scan_path": "Percorso: {0}",
-        "clamav_scanned": "File scansionati: {0}",
+        "clamav_scanned": "Scanned files: {0}",
+        "clamav_current_file": "Scanning file: {0}",
+        "clamav_skipped": "Items not scanned: {0}",
         "clamav_results_title": "🛡️ Risultati Scansione",
-        "clamav_no_infected": "✅ Nessun virus rilevato.",
+        "clamav_no_infected": "✅ No malware found in scanned files.",
         "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
         "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
         "clamav_library_missing": "The clamdpy library is unavailable.\nIf you downloaded the executable, download the complete release again. If running from source, install clamdpy in the Python environment used to launch the app.",
@@ -2995,7 +3001,7 @@ class PuliziaApp:
         # Crea popup di progresso (simile a quello della pulizia)
         win = tk.Toplevel(self.root)
         win.title(_("clamav_scanning"))
-        win.geometry("500x180")
+        win.geometry("500x205")
         win.configure(bg=T("bg"))
         win.transient(self.root)
         win.grab_set()
@@ -3026,6 +3032,12 @@ class PuliziaApp:
                              bg=T("bg"), fg=T("accent"))
         lbl_count.pack(pady=10)
 
+        lbl_file = tk.Label(win, text="",
+                            font=("Ubuntu", 9),
+                            bg=T("bg"), fg=T("fg_muted"),
+                            wraplength=460)
+        lbl_file.pack(pady=(0, 5))
+
         progress = ttk.Progressbar(win, orient="horizontal",
                                    length=420, mode="indeterminate")
         progress.pack(pady=10, padx=30, fill=tk.X)
@@ -3036,63 +3048,92 @@ class PuliziaApp:
             try:
                 # Connessione a clamd
                 try:
-                    cd = clamdpy.ClamdUnixSocket(path="/var/run/clamav/clamd.ctl")
+                    cd = clamdpy.ClamdUnixSocket(
+                        path="/var/run/clamav/clamd.ctl",
+                        max_chunk_size=64 * 1024)
                     cd.ping()
                 except Exception as e:
+                    error_message = str(e)
                     self.root.after(0, lambda: (
                         win.destroy(),
                         messagebox.showerror(_("error_title"),
-                                             _("clamav_error_conn", str(e)))
+                                             _("clamav_error_conn", error_message))
                     ))
                     return
 
                 infected = []
                 count = 0
+                skipped = 0
+                last_progress_update = 0.0
 
-                def scan_recursive(target):
-                    nonlocal count
-                    if os.path.isfile(target):
-                        try:
-                            with open(target, 'rb') as f:
-                                res = cd.instream(f)
-                            if res and res.status == 'FOUND':
-                                infected.append((target, res.reason or 'Virus rilevato'))
-                            if count % 50 == 0:
-                                self.root.after(0, lambda c=count: lbl_count.config(
-                                    text=_("clamav_scanned", c)))
-                        except Exception:
-                            pass
-                    elif os.path.isdir(target):
-                        try:
-                            for entry in os.listdir(target):
-                                scan_recursive(os.path.join(target, entry))
-                        except PermissionError:
-                            pass
+                def aggiorna_progresso(target):
+                    nonlocal last_progress_update
+                    now = time.monotonic()
+                    if now - last_progress_update < 0.5:
+                        return
+                    last_progress_update = now
+                    filename = os.path.basename(target) or target
+                    self.root.after(0, lambda c=count, n=filename: (
+                        lbl_count.config(text=_("clamav_scanned", c)),
+                        lbl_file.config(text=_("clamav_current_file", n))
+                    ))
+
+                def scan_file(target):
+                    nonlocal count, skipped
+                    if os.path.islink(target) or not os.path.isfile(target):
+                        skipped += 1
+                        return
+
+                    aggiorna_progresso(target)
+                    try:
+                        with open(target, 'rb') as f:
+                            res = cd.instream(f)
+                    except (OSError, ClamdResponseError) as e:
+                        skipped += 1
+                        debug_log(f"File non scansionato {target}: {e}")
+                        return
+
+                    count += 1
+                    if res and res.status == 'FOUND':
+                        infected.append((target, res.reason or 'Virus rilevato'))
+
+                def errore_cartella(error):
+                    nonlocal skipped
+                    skipped += 1
+                    debug_log(f"Cartella non scansionata {error.filename}: {error}")
 
                 # Se il percorso è un file, chiama direttamente
                 if os.path.isfile(percorso):
-                    scan_recursive(percorso)
+                    scan_file(percorso)
                 else:
-                    # Per directory, usa os.walk per evitare ricorsione profonda
-                    for root_dir, dirs, files in os.walk(percorso):
+                    for root_dir, dirs, files in os.walk(
+                            percorso, onerror=errore_cartella):
                         # Evita link simbolici
-                        dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(root_dir, d))]
+                        symlink_dirs = [
+                            d for d in dirs
+                            if os.path.islink(os.path.join(root_dir, d))
+                        ]
+                        skipped += len(symlink_dirs)
+                        dirs[:] = [d for d in dirs if d not in symlink_dirs]
                         for f in files:
-                            scan_recursive(os.path.join(root_dir, f))
+                            scan_file(os.path.join(root_dir, f))
 
                 self.root.after(0, lambda: (
                     win.destroy(),
-                    self._mostra_risultati_clamav(infected, count, percorso)
+                    self._mostra_risultati_clamav(
+                        infected, count, skipped, percorso)
                 ))
             except Exception as e:
-                self.root.after(0, lambda: (
+                error_message = str(e)
+                debug_log(f"Errore scansione antivirus: {e}")
+                self.root.after(0, lambda msg=error_message: (
                     win.destroy(),
-                    messagebox.showerror(_("error_title"), str(e))
+                    messagebox.showerror(_("error_title"), msg)
                 ))
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _mostra_risultati_clamav(self, infected, count, percorso):
+    def _mostra_risultati_clamav(self, infected, count, skipped, percorso):
         """Mostra il popup con i risultati della scansione."""
         win = tk.Toplevel(self.root)
         win.title(_("clamav_results_title"))
@@ -3117,6 +3158,10 @@ class PuliziaApp:
         tk.Label(win, text=_("clamav_scanned", count),
                  font=("Ubuntu", 10),
                  bg=T("bg"), fg=T("fg_muted")).pack()
+        if skipped:
+            tk.Label(win, text=_("clamav_skipped", skipped),
+                     font=("Ubuntu", 10, "bold"),
+                     bg=T("bg"), fg=T("error")).pack()
         tk.Label(win, text=_("clamav_scan_path", percorso),
                  font=("Ubuntu", 9),
                  bg=T("bg"), fg=T("fg_muted"),
