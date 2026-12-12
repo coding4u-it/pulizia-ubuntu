@@ -6,7 +6,7 @@
 
 ![Preview](https://raw.githubusercontent.com/coding4u-it/pulizia-ubuntu/main/screenshot.png)
 
-[![Version](https://img.shields.io/badge/version-5.1-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
+[![Version](https://img.shields.io/badge/version-5.5-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/coding4u-it/pulizia-ubuntu/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)](https://ubuntu.com/)
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
@@ -258,6 +258,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## 📝 Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for version history.
+
+### v5.5 (in development)
+- 🛡️ **Antivirus Scan (ClamAV)**: scan files, folders or entire home
+- Integration with the `clamd` daemon via `clamdpy` library
+- Detailed report with infected files and virus signatures
 
 ### v5.0 (2026-10-05)
 - 💻 Developer cache cleanup (pip, npm, yarn, cargo, gem, composer, go)
