@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Pulizia Ubuntu (debug)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/usr/share/pulizia-ubuntu/pulizia_gui.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}

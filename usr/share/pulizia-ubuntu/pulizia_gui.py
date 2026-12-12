@@ -1,11 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulizia Ubuntu v5.5 - Pulizia APT avanzata."""
+"""Pulizia Ubuntu v5.6 - Pulizia APT avanzata."""
 
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
 import subprocess, threading, os, shutil, tempfile, glob, queue, json
 from datetime import datetime
+import sys
+import os
+
+try:
+    import clamdpy
+    CLAMAV_AVAILABLE = True
+except ImportError:
+    CLAMAV_AVAILABLE = False
+
+try:
+    import clamdpy
+    CLAMAV_AVAILABLE = True
+except ImportError:
+    CLAMAV_AVAILABLE = False
 try:
     import clamdpy
     CLAMAV_AVAILABLE = True
@@ -13,7 +27,7 @@ except ImportError:
     CLAMAV_AVAILABLE = False
 
 APP_NAME = "Pulizia Ubuntu"
-APP_VERSION = "5.5"
+APP_VERSION = "5.6"
 LOG_FILE = os.path.join(tempfile.gettempdir(), "pulizia_ubuntu_debug.log")
 STATS_FILE = os.path.expanduser("~/.local/share/pulizia-ubuntu/stats.json")
 
