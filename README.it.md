@@ -6,7 +6,7 @@
 
 ![Anteprima](https://raw.githubusercontent.com/coding4u-it/pulizia-ubuntu/main/screenshot.png)
 
-[![Version](https://img.shields.io/badge/version-5.6.2-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
+[![Version](https://img.shields.io/badge/version-5.7-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/coding4u-it/pulizia-ubuntu/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)](https://ubuntu.com/)
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
@@ -80,11 +80,11 @@
 
 ```bash
 # Scarica l'ultima release
-wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.6.2.deb
+wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.7.deb
 
 # Installa (con gdebi per risolvere dipendenze)
 sudo apt install gdebi -y
-sudo gdebi pulizia-ubuntu-5.6.2.deb
+sudo gdebi pulizia-ubuntu-5.7.deb
 
 # Avvia dal menu applicazioni o da terminale
 pulizia-ubuntu
@@ -286,10 +286,10 @@ Vedi [CONTRIBUTING.md](CONTRIBUTING.md) per le linee guida.
 
 Vedi [CHANGELOG.md](CHANGELOG.md) per la storia delle versioni.
 
-### v5.5 (in sviluppo)
-- 🛡️ **Scansione Antivirus (ClamAV)**: scansiona file, cartelle o l'intera home
-- Integrazione con il demone `clamd` tramite libreria `clamdpy`
-- Report dettagliato con file infetti e firme virali
+### v5.7 (2026-12-12)
+- Interfaccia a pagine nella finestra principale per pulizia e strumenti
+- Schedulazione, analisi disco, statistiche, Shred e scansione ClamAV senza finestre operative separate
+- Guida in linea aggiornata in italiano e inglese
 
 ### v5.0 (2026-10-05)
 - 💻 Pulizia cache sviluppatori (pip, npm, yarn, cargo, gem, composer, go)

@@ -6,7 +6,7 @@
 
 ![Preview](https://raw.githubusercontent.com/coding4u-it/pulizia-ubuntu/main/screenshot.png)
 
-[![Version](https://img.shields.io/badge/version-5.6.2-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
+[![Version](https://img.shields.io/badge/version-5.7-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/coding4u-it/pulizia-ubuntu/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)](https://ubuntu.com/)
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
@@ -80,11 +80,11 @@
 
 ```bash
 # Download the latest release
-wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.6.2.deb
+wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.7.deb
 
 # Install (with gdebi to resolve dependencies)
 sudo apt install gdebi -y
-sudo gdebi pulizia-ubuntu-5.6.2.deb
+sudo gdebi pulizia-ubuntu-5.7.deb
 
 # Launch from applications menu or terminal
 pulizia-ubuntu
@@ -282,10 +282,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 See [CHANGELOG.md](CHANGELOG.md) for version history.
 
-### v5.5 (in development)
-- 🛡️ **Antivirus Scan (ClamAV)**: scan files, folders or entire home
-- Integration with the `clamd` daemon via `clamdpy` library
-- Detailed report with infected files and virus signatures
+### v5.7 (2026-12-12)
+- Main-window pages for cleanup and maintenance tools
+- Scheduling, disk analysis, statistics, Shred and ClamAV scan without separate tool windows
+- In-app guide updated in Italian and English
 
 ### v5.0 (2026-10-05)
 - 💻 Developer cache cleanup (pip, npm, yarn, cargo, gem, composer, go)

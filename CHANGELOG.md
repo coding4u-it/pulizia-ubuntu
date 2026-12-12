@@ -3,6 +3,13 @@
 Tutte le modifiche importanti di questo progetto sono documentate qui.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
+## [5.7] - 2026-12-12
+
+### Modificato
+- Pagine operative integrate nella finestra principale per schedulazione, analisi disco, statistiche, Shred e scansione ClamAV.
+- Guida in linea aggiornata per la nuova navigazione, le azioni contestuali e le schermate degli strumenti.
+- Riferimenti di versione aggiornati a 5.7.
+
 ## [5.6.1] - 2026-12-12
 
 ### Corretto

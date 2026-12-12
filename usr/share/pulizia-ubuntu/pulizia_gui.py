@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulizia Ubuntu v5.6.2 - Pulizia APT avanzata."""
+"""Pulizia Ubuntu v5.7 - Pulizia APT avanzata."""
 
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
@@ -18,7 +18,7 @@ except ImportError:
     CLAMAV_AVAILABLE = False
 
 APP_NAME = "Pulizia Ubuntu"
-APP_VERSION = "5.6.2"
+APP_VERSION = "5.7"
 LOG_FILE = os.path.join(tempfile.gettempdir(), "pulizia_ubuntu_debug.log")
 STATS_FILE = os.path.expanduser("~/.local/share/pulizia-ubuntu/stats.json")
 
@@ -725,159 +725,174 @@ TRANSLATIONS = {
 
 GUIDE_CONTENT = {
     "it": [
-        ("Introduzione", """Benvenuto in Pulizia Ubuntu!
+        ("Introduzione", """Guida aggiornata per Pulizia Ubuntu 5.7.
 
-Questa applicazione ti aiuta a mantenere il tuo sistema
-pulito e veloce rimuovendo file temporanei, cache e
-pacchetti non più necessari.
+L'applicazione raccoglie in un'unica finestra le opzioni di
+pulizia e gli strumenti di manutenzione del sistema."""),
+        ("Navigazione", """All'avvio trovi la panoramica con le schede degli strumenti.
+Seleziona una scheda oppure usa il menu "Strumenti": il
+contenuto cambia nella finestra principale.
 
-Ogni operazione viene eseguita in modo sicuro: l'app
-usa solo comandi standard di Ubuntu e mostra sempre
-un report dettagliato di ciò che è stato fatto."""),
-        ("Esegui Pulizia", """Clicca "Esegui Pulizia" per avviare la
-manutenzione del sistema.
+Il pulsante in basso esegue l'azione prevista per la pagina
+selezionata. Usa "Panoramica" per tornare alla schermata
+iniziale.
 
-L'app ti chiederà la password di amministratore (sudo).
+Il menu "Aiuto" apre questa guida. Il menu "Applicazione"
+contiene il comando per uscire."""),
+        ("Opzioni di pulizia", """Apri "Opzioni di pulizia" dalla panoramica o dal menu
+"Strumenti".
 
-Al termine vedrai:
-  • Report in tempo reale
-  • Barra di progresso
-  • Notifica desktop
-  • Grafico spazio liberato"""),
-        ("Opzioni di pulizia", """Scegli quali operazioni eseguire:
+Seleziona le operazioni nei gruppi Browser, Sistema e
+Avanzate. Il pannello è scorrevole e il pulsante
+"Esegui pulizia" resta in basso.
 
-✓ Pulizia cache browser (Chrome, Chromium, Edge,
-  Firefox, Brave, Opera)
-✓ Rimozione vecchie revisioni Snap
-✓ Pulizia file temporanei
-✓ Pulizia anteprime
-✓ Svuotamento cestino
-✓ Pulizia config orfane (apt purge rc)
-✓ Rimozione librerie orfane (deborphan)
-✓ Rigenerazione liste APT
-✓ Rimozione vecchi kernel
+Alcune operazioni avanzate possono richiedere pacchetti
+opzionali o privilegi di amministratore.
 
-Sempre attive:
-  • Pulizia pacchetti orfani (apt autoremove)
+Sono sempre attive:
+  • Rimozione pacchetti orfani (apt autoremove)
   • Pulizia cache APT
   • Pulizia log systemd (mantiene ultimi 3 giorni)"""),
-        ("Pulizia APT avanzata", """Pulizia config orfane (rc):
-  Rimuove i file di configurazione di pacchetti
-  già disinstallati. Sicuro, libera sempre MB.
+        ("Schedulazione", """La pagina "Schedulazione automatica" mostra lo stato del
+servizio cron e della schedulazione.
 
-Rimozione librerie orfane (deborphan):
-  Trova librerie non più usate da nessun pacchetto.
-  Richiede deborphan installato:
-    sudo apt install deborphan
+Scegli frequenza, ora e giorno, poi usa "Salva
+schedulazione" in basso. Puoi anche abilitare o disabilitare
+cron e rimuovere la schedulazione dalla pagina.
 
-Rigenerazione liste APT:
-  Elimina e riscarica /var/lib/apt/lists.
-  Utile se hai errori "404 Not Found".
-  Richiede connessione internet."""),
-        ("Report", """Ogni operazione è registrata nel report.
+Il log delle esecuzioni automatiche è in
+/var/log/pulizia_ubuntu.log. La configurazione richiede
+privilegi di amministratore."""),
+        ("Analisi spazio disco", """La pagina "Analisi spazio disco" esamina le directory
+principali e ordina i risultati dalla più grande.
 
-📋 Copia: copia il report negli appunti
-💾 Salva: salva in file .txt con data/ora"""),
-        ("Schedulazione", """Programma la pulizia automatica via cron.
+L'analisi parte quando apri la pagina; usa il pulsante in
+basso per ripeterla. È una funzione di sola lettura: non
+cancella file."""),
+        ("Statistiche", """La pagina "Statistiche pulizie" mostra il numero di pulizie,
+lo spazio liberato e il grafico storico, se sono disponibili
+dati.
 
-Il log è in /var/log/pulizia_ubuntu.log"""),
-        ("Notifiche", """Al termine di ogni pulizia ricevi una notifica
-desktop.
+Usa il pulsante in basso per aggiornare. Puoi azzerare lo
+storico dalla pagina; l'operazione richiede conferma."""),
+        ("Cancellazione sicura", """Lo strumento Shred cancella file o directory sovrascrivendoli.
+Scegli il tipo, seleziona il percorso e imposta da 1 a 35
+passaggi; le opzioni consentono di aggiungere un passaggio
+finale con zeri e rimuovere i file.
 
-Se non vedi le notifiche:
+La cancellazione è irreversibile e non è garantita sui
+supporti SSD. Controlla attentamente il percorso prima di
+confermare."""),
+        ("Scansione antivirus", """La pagina ClamAV permette di selezionare un file, una
+cartella o l'intera home. Per file e cartelle usa i pulsanti
+di selezione, poi avvia la scansione con il pulsante in
+basso.
+
+Avanzamento e risultati appaiono nella finestra principale.
+Servono la libreria clamdpy e il servizio ClamAV attivo."""),
+        ("Report e notifiche", """Al termine della pulizia viene mostrato un riepilogo con lo
+spazio liberato e il report delle operazioni. Da lì puoi
+copiare o salvare il report.
+
+L'app invia anche una notifica desktop. Se manca:
   sudo apt install libnotify-bin"""),
-        ("Lingua", """Supporta Italiano e Inglese.
+        ("Lingua e tema", """L'app supporta Italiano e Inglese e i temi dark, light,
+nord, dracula e solarized.
 
-Usa il menu in alto a destra per cambiare lingua."""),
-        ("Analisi disco", """Il pulsante "📊 Analisi disco" mostra le directory
-più grandi del sistema.
-
-Solo lettura: non cancella nulla."""),
+Usa i selettori in alto a destra. Le preferenze vengono
+salvate per il prossimo avvio."""),
         ("Domande frequenti", """D: Serve sudo?
-R: Sì, per apt, journalctl, snap.
+R: Sì, per le operazioni di sistema e la schedulazione.
 
-D: La cache browser cancella le password?
-R: No. Solo cache temporanea.
+D: La pulizia browser cancella le password?
+R: No, rimuove solo le cache selezionate.
 
-D: Dove trovo il log?
+D: Dove trovo il log dell'app?
 R: /tmp/pulizia_ubuntu_debug.log
 
-D: Come disinstallo?
+D: Come disinstallo l'app?
 R: sudo dpkg --purge pulizia-ubuntu"""),
     ],
     "en": [
-        ("Introduction", """Welcome to Ubuntu Cleanup!
+        ("Introduction", """Help updated for Pulizia Ubuntu 5.7.
 
-This app helps keep your system clean and fast by
-removing temporary files, caches and unnecessary
-packages.
+Cleanup options and maintenance tools are available from
+the same main window."""),
+        ("Navigation", """The home screen shows a card for each tool. Select a card
+or use the "Tools" menu to replace the main content with
+that tool's page.
 
-Every operation is safe: uses only standard Ubuntu
-commands and shows a detailed report."""),
-        ("Run Cleanup", """Click "Run Cleanup" to start maintenance.
+The button at the bottom performs the action for the
+selected page. Use "Overview" to return to the home screen.
 
-The app asks for sudo password.
+The "Help" menu opens this guide. The "Application" menu
+contains the exit command."""),
+        ("Cleanup options", """Open "Cleanup options" from the home screen or the
+"Tools" menu.
 
-At the end you'll see:
-  • Real-time report
-  • Progress bar
-  • Desktop notification
-  • Freed space chart"""),
-        ("Cleanup Options", """Choose operations:
+Choose operations in the Browsers, System and Advanced
+groups. The options panel scrolls, keeping "Run cleanup"
+available at the bottom.
 
-✓ Browser cache (Chrome, Chromium, Edge, Firefox,
-  Brave, Opera)
-✓ Remove old Snap revisions
-✓ Temporary files cleanup
-✓ Thumbnails cleanup
-✓ Empty trash
-✓ Orphan config cleanup (apt purge rc)
-✓ Remove orphan libraries (deborphan)
-✓ Regenerate APT lists
-✓ Remove old kernels
+Some advanced operations may require optional packages
+or administrator privileges.
 
 Always active:
   • Orphan packages (apt autoremove)
-  • APT cache
-  • systemd logs (last 3 days)"""),
-        ("Advanced APT cleanup", """Orphan config cleanup (rc):
-  Removes config files of uninstalled packages.
-  Safe, frees some MB.
+  • APT cache cleanup
+  • systemd logs (keeps the last 3 days)"""),
+        ("Automatic scheduling", """The "Automatic scheduling" page shows the cron service and
+schedule status.
 
-Orphan libraries (deborphan):
-  Finds libraries no longer used. Requires:
-    sudo apt install deborphan
+Choose a frequency, time and day, then use "Save schedule"
+at the bottom. You can also enable or disable cron and
+remove the schedule from this page.
 
-Regenerate APT lists:
-  Deletes and re-downloads /var/lib/apt/lists.
-  Useful for "404 Not Found" errors."""),
-        ("Report", """Every operation is logged.
+Execution log: /var/log/pulizia_ubuntu.log. Configuration
+requires administrator privileges."""),
+        ("Disk space analysis", """The "Disk space analysis" page scans key directories and
+sorts them from largest to smallest.
 
-📋 Copy: to clipboard
-💾 Save: to .txt file"""),
-        ("Scheduling", """Schedule automatic cleanup via cron.
+Analysis starts when you open the page; use the bottom
+button to run it again. This is read-only and deletes
+nothing."""),
+        ("Statistics", """The "Cleanup statistics" page shows the number of cleanups,
+space freed and historical chart when data is available.
 
-Log in /var/log/pulizia_ubuntu.log"""),
-        ("Notifications", """Desktop notification at end of cleanup.
+Use the bottom button to refresh. You can reset the history
+from the page; confirmation is required."""),
+        ("Secure deletion", """Shred securely deletes files or directories by overwriting
+them. Choose a type and path, then set 1 to 35 passes.
+Options can add a final zero pass and remove files.
 
-If missing:
+Deletion is irreversible and cannot be guaranteed on SSDs.
+Check the selected path carefully before confirming."""),
+        ("Antivirus scan", """The ClamAV page lets you select a file, folder or your
+entire home directory. Use the selection buttons, then
+start the scan with the button at the bottom.
+
+Progress and results appear in the main window. The
+clamdpy library and an active ClamAV service are required."""),
+        ("Report and notifications", """After cleanup, a summary shows the space freed and the
+operation report. You can copy or save the report there.
+
+The app also sends a desktop notification. If missing:
   sudo apt install libnotify-bin"""),
-        ("Language", """Supports Italian and English.
+        ("Language and theme", """The app supports Italian and English, plus dark, light,
+nord, dracula and solarized themes.
 
-Use dropdown at top right."""),
-        ("Disk analysis", """Click "📊 Disk analysis" to see largest directories.
-
-Read-only: nothing is deleted."""),
+Use the selectors at the top right. Preferences are saved
+for the next launch."""),
         ("FAQ", """Q: Is sudo required?
-A: Yes, for apt, journalctl, snap.
+A: Yes, for system operations and scheduling.
 
 Q: Does browser cleanup remove passwords?
-A: No. Only cache.
+A: No, it only removes selected caches.
 
-Q: Where's the log?
+Q: Where is the app log?
 A: /tmp/pulizia_ubuntu_debug.log
 
-Q: How to uninstall?
+Q: How do I uninstall?
 A: sudo dpkg --purge pulizia-ubuntu"""),
     ],
 }
