@@ -1,5 +1,16 @@
-#!/bin/bash
+#!/bin/sh
 set -e
+
+if [ "$1" = configure ]; then
+    install -d -m 755 /opt/pulizia-ubuntu
+    python3 -m venv --clear --system-site-packages /opt/pulizia-ubuntu/venv
+    /opt/pulizia-ubuntu/venv/bin/python -m pip install \
+        --disable-pip-version-check \
+        --no-index \
+        --no-deps \
+        --find-links=/usr/share/pulizia-ubuntu/wheels \
+        clamdpy==0.2.0
+fi
 
 # Aggiorna la cache delle icone
 if [ -x /usr/bin/gtk-update-icon-cache ]; then

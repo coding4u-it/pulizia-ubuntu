@@ -16,7 +16,7 @@ except ImportError:
     CLAMAV_AVAILABLE = False
 
 APP_NAME = "Pulizia Ubuntu"
-APP_VERSION = "5.6"
+APP_VERSION = "5.6.1"
 LOG_FILE = os.path.join(tempfile.gettempdir(), "pulizia_ubuntu_debug.log")
 STATS_FILE = os.path.expanduser("~/.local/share/pulizia-ubuntu/stats.json")
 

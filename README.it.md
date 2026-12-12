@@ -6,7 +6,7 @@
 
 ![Anteprima](https://raw.githubusercontent.com/coding4u-it/pulizia-ubuntu/main/screenshot.png)
 
-[![Version](https://img.shields.io/badge/version-5.6-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
+[![Version](https://img.shields.io/badge/version-5.6.1-blue)](https://github.com/coding4u-it/pulizia-ubuntu/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/coding4u-it/pulizia-ubuntu/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Ubuntu-orange)](https://ubuntu.com/)
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
@@ -80,15 +80,17 @@
 
 ```bash
 # Scarica l'ultima release
-wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.0.deb
+wget https://github.com/coding4u-it/pulizia-ubuntu/releases/latest/download/pulizia-ubuntu-5.6.1.deb
 
 # Installa (con gdebi per risolvere dipendenze)
 sudo apt install gdebi -y
-sudo gdebi pulizia-ubuntu-5.0.deb
+sudo gdebi pulizia-ubuntu-5.6.1.deb
 
 # Avvia dal menu applicazioni o da terminale
 pulizia-ubuntu
 ```
+
+Il pacchetto crea automaticamente un ambiente virtuale privato e installa `clamdpy` dal pacchetto incluso, senza richiedere `pip` o una connessione Internet.
 
 ### Eseguibile autonomo (Ubuntu 22.04+ amd64)
 

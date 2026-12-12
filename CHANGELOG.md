@@ -1,3 +1,14 @@
+# Changelog
+
+Tutte le modifiche importanti di questo progetto sono documentate qui.
+Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
+
+## [5.6.1] - 2026-12-12
+
+### Corretto
+- `clamdpy` viene installata in un ambiente virtuale privato durante l'installazione del pacchetto, senza accesso alla rete.
+- Il launcher usa il Python dell'ambiente virtuale dell'applicazione.
+
 ## [5.2] - 2026-11-05
 
 ### Aggiunto
@@ -16,10 +27,6 @@
 
 ### Nota
 - Commit "fantasma": conteneva solo la descrizione, non il codice (patch non applicata correttamente)
-# Changelog
-
-Tutte le modifiche importanti di questo progetto sono documentate qui.
-Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ## [5.0] - 2026-10-05
 
