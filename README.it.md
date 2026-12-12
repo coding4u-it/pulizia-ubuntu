@@ -169,18 +169,22 @@ Dal menu applicazioni cerca **"Pulizia Ubuntu"** oppure:
 pulizia-ubuntu
 ```
 
-### 2. Seleziona le opzioni
+### 2. Scegli uno strumento
+
+La schermata iniziale presenta le funzioni disponibili. Seleziona **Opzioni di pulizia** per configurare la pulizia; gli altri strumenti sono raggiungibili anche dal menu **Strumenti**.
+
+### 3. Seleziona le opzioni
 
 Le opzioni sono organizzate in 3 gruppi collassabili:
 - 🌐 **Browser** — quali browser pulire
 - ⚙️ **Sistema** — operazioni di base
 - 🚀 **Avanzate** — operazioni rischiose
 
-### 3. Esegui pulizia
+### 4. Esegui pulizia
 
-Clicca **▶ Esegui Pulizia** e inserisci la password sudo quando richiesto.
+Clicca **▶ Esegui pulizia** in basso e inserisci la password sudo quando richiesto.
 
-### 4. Visualizza il report
+### 5. Visualizza il report
 
 Al termine si apre una finestra con:
 - Grafico spazio liberato
@@ -191,7 +195,7 @@ Al termine si apre una finestra con:
 
 ## 🎯 Menu Strumenti
 
-Dal menu **🔧 Strumenti ▼** puoi accedere a:
+Le schede nella panoramica e il menu **🔧 Strumenti** mostrano le pagine operative direttamente nella finestra principale:
 
 | Strumento | Descrizione |
 |-----------|-------------|
@@ -199,6 +203,9 @@ Dal menu **🔧 Strumenti ▼** puoi accedere a:
 | 📊 **Analisi disco** | Mostra directory più pesanti |
 | 📈 **Statistiche** | Storico pulizie con grafico |
 | 🔐 **Shred** | Cancellazione sicura irreversibile |
+| 🛡️ **Scansione antivirus** | Scansione di file o cartelle con ClamAV |
+
+Il menu **Aiuto** apre la guida; il menu **Applicazione** contiene il comando per uscire.
 
 ---
 

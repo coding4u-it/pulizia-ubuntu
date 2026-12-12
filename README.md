@@ -160,18 +160,22 @@ Search for **"Ubuntu Cleanup"** in your applications menu or run:
 pulizia-ubuntu
 ```
 
-### 2. Select options
+### 2. Choose a tool
+
+The home screen shows the available features. Select **Cleanup options** to configure cleanup; the other tools are also available from the **Tools** menu.
+
+### 3. Select options
 
 Options are organized into 3 collapsible groups:
 - 🌐 **Browsers** — which browsers to clean
 - ⚙️ **System** — basic operations
 - 🚀 **Advanced** — risky operations
 
-### 3. Run cleanup
+### 4. Run cleanup
 
-Click **▶ Run Cleanup** and enter the sudo password when prompted.
+Click **▶ Run cleanup** at the bottom and enter the sudo password when prompted.
 
-### 4. View the report
+### 5. View the report
 
 When done, a window opens with:
 - Freed space chart
@@ -182,7 +186,7 @@ When done, a window opens with:
 
 ## 🎯 Tools Menu
 
-From the **🔧 Tools ▼** menu you can access:
+The home screen cards and the **🔧 Tools** menu show the tools directly in the main window:
 
 | Tool | Description |
 |------|-------------|
@@ -190,6 +194,9 @@ From the **🔧 Tools ▼** menu you can access:
 | 📊 **Disk analysis** | Show heaviest directories |
 | 📈 **Statistics** | Cleanup history with chart |
 | 🔐 **Shred** | Irreversible secure deletion |
+| 🛡️ **Antivirus scan** | Scan files or folders with ClamAV |
+
+The **Help** menu opens the guide; the **Application** menu contains the exit command.
 
 ---
 

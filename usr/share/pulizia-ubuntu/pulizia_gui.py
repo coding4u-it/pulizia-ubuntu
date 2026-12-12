@@ -285,6 +285,35 @@ TRANSLATIONS = {
         "btn_tools": "🔧  Strumenti  ▼",
         "btn_help_short": "❓  Aiuto",
         "btn_exit_short": "✖  Esci",
+        "menu_cleanup": "⚙️  Opzioni di pulizia",
+        "menu_help": "❓  Aiuto",
+        "menu_app": "☰  Applicazione",
+        "menu_exit": "✖  Esci",
+        "menu_home": "🏠  Panoramica",
+        "home_title": "Benvenuto in Pulizia Ubuntu",
+        "home_desc": "Scegli uno strumento per iniziare. Puoi cambiare selezione in qualsiasi momento.",
+        "overview_cleanup_desc": "Scegli le operazioni e avvia la pulizia del sistema.",
+        "overview_schedule_desc": "Programma le pulizie automatiche e controlla cron.",
+        "overview_disk_desc": "Esamina l'occupazione delle directory principali.",
+        "overview_stats_desc": "Consulta lo storico e lo spazio liberato.",
+        "overview_shred_desc": "Elimina file in modo sicuro e irreversibile.",
+        "overview_clamav_desc": "Scansiona file o cartelle con ClamAV.",
+        "page_cleanup_desc": "Seleziona le operazioni da eseguire, poi avvia la pulizia.",
+        "page_action_home": "⚙️  Configura pulizia",
+        "page_action_cleanup": "▶  Esegui pulizia",
+        "page_action_tool": "Apri strumento",
+        "page_card_action": "Dettagli",
+        "page_action_schedule": "💾  Salva schedulazione",
+        "page_action_disk": "📊  Analizza spazio",
+        "page_action_stats": "↻  Aggiorna statistiche",
+        "page_action_shred": "🔐  Avvia cancellazione",
+        "page_action_clamav": "🛡️  Avvia scansione",
+        "shred_mode_file": "File",
+        "shred_mode_dir": "Directory",
+        "clamav_scan_selected": "Scansiona percorso selezionato",
+        "page_status_home": "Seleziona uno strumento oppure apri le opzioni di pulizia.",
+        "page_status_cleanup": "Scegli le operazioni da eseguire.",
+        "page_status_tool": "Configura e avvia lo strumento selezionato qui.",
         "group_browser": "Browser",
         "group_system": "Sistema",
         "group_advanced": "Avanzate",
@@ -557,6 +586,35 @@ TRANSLATIONS = {
         "btn_tools": "🔧  Tools  ▼",
         "btn_help_short": "❓  Help",
         "btn_exit_short": "✖  Exit",
+        "menu_cleanup": "⚙️  Cleanup options",
+        "menu_help": "❓  Help",
+        "menu_app": "☰  Application",
+        "menu_exit": "✖  Exit",
+        "menu_home": "🏠  Overview",
+        "home_title": "Welcome to Ubuntu Cleanup",
+        "home_desc": "Choose a tool to get started. You can change your selection at any time.",
+        "overview_cleanup_desc": "Choose cleanup operations and run system cleanup.",
+        "overview_schedule_desc": "Schedule automatic cleanup and check cron.",
+        "overview_disk_desc": "Inspect the space used by key directories.",
+        "overview_stats_desc": "View cleanup history and space freed.",
+        "overview_shred_desc": "Securely and irreversibly delete files.",
+        "overview_clamav_desc": "Scan files or folders with ClamAV.",
+        "page_cleanup_desc": "Select the operations to run, then start cleanup.",
+        "page_action_home": "⚙️  Configure cleanup",
+        "page_action_cleanup": "▶  Run cleanup",
+        "page_action_tool": "Open tool",
+        "page_card_action": "Details",
+        "page_action_schedule": "💾  Save schedule",
+        "page_action_disk": "📊  Analyze disk",
+        "page_action_stats": "↻  Refresh statistics",
+        "page_action_shred": "🔐  Start secure deletion",
+        "page_action_clamav": "🛡️  Start scan",
+        "shred_mode_file": "File",
+        "shred_mode_dir": "Directory",
+        "clamav_scan_selected": "Scan selected path",
+        "page_status_home": "Choose a tool or open the cleanup options.",
+        "page_status_cleanup": "Choose the operations to run.",
+        "page_status_tool": "Configure and run the selected tool here.",
         "group_browser": "Browser",
         "group_system": "System",
         "group_advanced": "Advanced",
@@ -638,29 +696,29 @@ TRANSLATIONS = {
         "disk_total": "TOTAL",
         "disk_close": "Close",
         "disk_done": "Analysis complete. Largest directories on top.",
-        "menu_clamav": "🛡️  Scansione Antivirus",
-        "clamav_title": "🛡️ Scansione Antivirus (ClamAV)",
-        "clamav_choose": "Cosa vuoi scansionare?",
-        "clamav_file": "📄 File singolo",
-        "clamav_dir": "📁 Cartella specifica",
-        "clamav_home": "🏠 Intera Home",
-        "clamav_cancel": "Annulla",
-        "clamav_scanning": "Scansione in corso...",
-        "clamav_scan_path": "Percorso: {0}",
+        "menu_clamav": "🛡️  Antivirus scan",
+        "clamav_title": "🛡️ Antivirus scan (ClamAV)",
+        "clamav_choose": "What would you like to scan?",
+        "clamav_file": "📄 Single file",
+        "clamav_dir": "📁 Specific folder",
+        "clamav_home": "🏠 Entire home folder",
+        "clamav_cancel": "Cancel",
+        "clamav_scanning": "Scanning...",
+        "clamav_scan_path": "Path: {0}",
         "clamav_scanned": "Scanned files: {0}",
         "clamav_current_file": "Scanning file: {0}",
         "clamav_skipped": "Items not scanned: {0}",
-        "clamav_results_title": "🛡️ Risultati Scansione",
+        "clamav_results_title": "🛡️ Scan results",
         "clamav_no_infected": "✅ No malware found in scanned files.",
-        "clamav_infected": "⚠️ TROVATI {0} FILE INFETTI:",
-        "clamav_error_conn": "Impossibile connettersi a ClamAV.\nAssicurati che il servizio sia attivo:\nsudo systemctl start clamav-daemon\n\nDettaglio: {0}",
+        "clamav_infected": "⚠️ {0} INFECTED FILES FOUND:",
+        "clamav_error_conn": "Unable to connect to ClamAV.\nMake sure the service is running:\nsudo systemctl start clamav-daemon\n\nDetails: {0}",
         "clamav_library_missing": "The clamdpy library is unavailable.\nIf you downloaded the executable, download the complete release again. If running from source, install clamdpy in the Python environment used to launch the app.",
-        "clamav_confirm_home": "Scansionare l'intera home ({0})?\nPotrebbe richiedere molto tempo.",
-        "clamav_close": "Chiudi",
-        "clamav_copy": "📋 Copia Report",
-        "clamav_copied": "Report copiato negli appunti.",
-        "clamav_no_path": "Nessun percorso selezionato.",
-        "clamav_path_not_exists": "Il percorso non esiste: {0}",        
+        "clamav_confirm_home": "Scan the entire home folder ({0})?\nThis may take a long time.",
+        "clamav_close": "Close",
+        "clamav_copy": "📋 Copy report",
+        "clamav_copied": "Report copied to clipboard.",
+        "clamav_no_path": "No path selected.",
+        "clamav_path_not_exists": "Path does not exist: {0}",
     },
 }
 
@@ -887,6 +945,8 @@ class PuliziaApp:
         self.popup_percent = None
         self.password_sudo = None
         self.ui_queue = queue.Queue()
+        self.current_page = "home"
+        self.clamav_scansione_in_corso = False
 
         # Browser
         self.var_browser_all = tk.BooleanVar(value=True)
@@ -990,14 +1050,156 @@ class PuliziaApp:
             bg=T("bg"), fg=T("fg_muted"))
         self.lbl_sottotitolo.pack(pady=(2, 6))
 
+        # Menu principali
+        frame_menu = tk.Frame(self.root, bg=T("bg"))
+        frame_menu.pack(fill=tk.X, padx=20, pady=(2, 6))
+
+        self.btn_menu = tk.Menubutton(
+            frame_menu, text=_("btn_tools"),
+            font=("Ubuntu", 10, "bold"),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"),
+            relief="flat", padx=10, pady=5, cursor="hand2",
+            indicatoron=True)
+        self.btn_menu.pack(side=tk.LEFT, padx=(0, 5))
+        self.menu_tools = tk.Menu(
+            self.btn_menu, tearoff=0, font=("Ubuntu", 10),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"))
+        self.menu_tools.add_command(
+            label=_("menu_home"), command=lambda: self._mostra_pagina("home"))
+        self.menu_tools.add_command(
+            label=_("menu_cleanup"),
+            command=lambda: self._mostra_pagina("cleanup"))
+        self.menu_tools.add_separator()
+        for pagina, chiave in [
+                ("schedule", "menu_schedule"),
+                ("disk", "menu_disk"),
+                ("stats", "menu_stats"),
+                ("shred", "menu_shred"),
+                ("clamav", "menu_clamav")]:
+            self.menu_tools.add_command(
+                label=_(chiave),
+                command=lambda p=pagina: self._mostra_pagina(p))
+        self.btn_menu.config(menu=self.menu_tools)
+
+        self.btn_menu_help = tk.Menubutton(
+            frame_menu, text=_("menu_help"),
+            font=("Ubuntu", 10, "bold"),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"),
+            relief="flat", padx=10, pady=5, cursor="hand2",
+            indicatoron=True)
+        self.btn_menu_help.pack(side=tk.LEFT, padx=5)
+        self.menu_help = tk.Menu(
+            self.btn_menu_help, tearoff=0, font=("Ubuntu", 10),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"))
+        self.menu_help.add_command(
+            label=_("help_title"), command=self.apri_guida)
+        self.btn_menu_help.config(menu=self.menu_help)
+
+        self.btn_menu_app = tk.Menubutton(
+            frame_menu, text=_("menu_app"),
+            font=("Ubuntu", 10, "bold"),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"),
+            relief="flat", padx=10, pady=5, cursor="hand2",
+            indicatoron=True)
+        self.btn_menu_app.pack(side=tk.LEFT, padx=5)
+        self.menu_app = tk.Menu(
+            self.btn_menu_app, tearoff=0, font=("Ubuntu", 10),
+            bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"))
+        self.menu_app.add_command(label=_("menu_exit"), command=self.esci)
+        self.btn_menu_app.config(menu=self.menu_app)
+
+        self.page_host = tk.Frame(self.root, bg=T("bg"))
+        self.page_host.pack(fill=tk.BOTH, expand=True, padx=20, pady=4)
+
+        self.cleanup_canvas = tk.Canvas(
+            self.page_host, bg=T("bg"), highlightthickness=0)
+        self.cleanup_scrollbar = tk.Scrollbar(
+            self.page_host, orient=tk.VERTICAL,
+            command=self.cleanup_canvas.yview)
+        self.cleanup_canvas.configure(
+            yscrollcommand=self.cleanup_scrollbar.set)
+        self.cleanup_inner = tk.Frame(self.cleanup_canvas, bg=T("bg"))
+        self.cleanup_canvas_window = self.cleanup_canvas.create_window(
+            (0, 0), window=self.cleanup_inner, anchor="nw")
+        self.cleanup_inner.bind(
+            "<Configure>",
+            lambda event: self.cleanup_canvas.configure(
+                scrollregion=self.cleanup_canvas.bbox("all")))
+        self.cleanup_canvas.bind(
+            "<Configure>",
+            lambda event: self.cleanup_canvas.itemconfigure(
+                self.cleanup_canvas_window, width=event.width))
+
+        # Panoramica iniziale
+        self.page_home = tk.Frame(self.page_host, bg=T("bg"))
+        tk.Label(self.page_home, text=_("home_title"),
+                 font=("Ubuntu", 17, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(18, 5))
+        tk.Label(self.page_home, text=_("home_desc"),
+                 font=("Ubuntu", 10), bg=T("bg"), fg=T("fg_muted"),
+                 wraplength=700, justify="center").pack(pady=(0, 14))
+
+        frame_cards = tk.Frame(self.page_home, bg=T("bg"))
+        frame_cards.pack(fill=tk.BOTH, expand=True, padx=15, pady=4)
+        schede = [
+            ("cleanup", "menu_cleanup", "overview_cleanup_desc"),
+            ("schedule", "menu_schedule", "overview_schedule_desc"),
+            ("disk", "menu_disk", "overview_disk_desc"),
+            ("stats", "menu_stats", "overview_stats_desc"),
+            ("shred", "menu_shred", "overview_shred_desc"),
+            ("clamav", "menu_clamav", "overview_clamav_desc"),
+        ]
+        for indice, (pagina, titolo, descrizione) in enumerate(schede):
+            riga, colonna = divmod(indice, 2)
+            card = tk.Frame(
+                frame_cards, bg=T("bg_widget"), bd=1,
+                highlightthickness=1, highlightbackground=T("border"))
+            card.grid(row=riga, column=colonna, sticky="nsew",
+                      padx=7, pady=7)
+            tk.Label(card, text=_(titolo), font=("Ubuntu", 11, "bold"),
+                     bg=T("bg_widget"), fg=T("fg"),
+                     anchor="w", justify="left").pack(
+                         fill=tk.X, padx=12, pady=(10, 4))
+            tk.Label(card, text=_(descrizione), font=("Ubuntu", 9),
+                     bg=T("bg_widget"), fg=T("fg_muted"),
+                     anchor="w", justify="left", wraplength=300).pack(
+                         fill=tk.X, padx=12, pady=(0, 8))
+            tk.Button(
+                card, text=_("page_action_home") if pagina == "cleanup"
+                else _("page_card_action"),
+                font=("Ubuntu", 9, "bold"),
+                bg="#2980b9", fg="white", activebackground="#3498db",
+                activeforeground="white", relief="flat", cursor="hand2",
+                command=lambda p=pagina: self._mostra_pagina(p)).pack(
+                    anchor="e", padx=10, pady=(0, 10))
+            frame_cards.grid_columnconfigure(colonna, weight=1)
+            frame_cards.grid_rowconfigure(riga, weight=1)
+
+        self.page_tools = {}
+        self.page_actions = {}
+        self.pages_built = set()
+        for pagina in ("schedule", "disk", "stats", "shred", "clamav"):
+            self._crea_pagina_info(pagina)
+
         # ============================================================
         # OPZIONI IN 3 GRUPPI COLLASSABILI
         # ============================================================
         self.frame_opt = tk.LabelFrame(
-            self.root, text=_("options_title"),
+            self.cleanup_inner, text=_("options_title"),
             font=("Ubuntu", 10, "bold"),
             bg=T("bg_widget"), fg=T("fg"), bd=2, relief="groove")
-        self.frame_opt.pack(fill=tk.X, padx=20, pady=6)
+        self.frame_opt.pack(fill=tk.X, padx=2, pady=4)
+        tk.Label(
+            self.frame_opt, text=_("page_cleanup_desc"),
+            font=("Ubuntu", 9), bg=T("bg_widget"),
+            fg=T("fg_muted"), anchor="w").pack(
+                fill=tk.X, padx=12, pady=(8, 2))
 
         self.checkbuttons = {}
 
@@ -1089,85 +1291,120 @@ class PuliziaApp:
             cb.pack(fill=tk.X, padx=10, pady=2)
             self.checkbuttons[key] = cb
 
-        # Pulsanti
-        # ============================================================
-        # TOOLBAR PRINCIPALE (menu strumenti + azioni principali)
-        # ============================================================
-        frame_btn = tk.Frame(self.root, bg=T("bg"))
-        frame_btn.pack(pady=8)
-
-        # --- Menu "Strumenti" a tendina ---
-        self.btn_menu = tk.Menubutton(
-            frame_btn, text=_("btn_tools"),
-            font=("Ubuntu", 11, "bold"),
-            bg="#2980b9", fg="white",
-            activebackground="#3498db", activeforeground="white",
-            relief="flat", width=16, height=2,
-            cursor="hand2", indicatoron=True)
-        self.btn_menu.pack(side=tk.LEFT, padx=4)
-
-        # Menu popup
-        self.menu_tools = tk.Menu(
-            self.btn_menu, tearoff=0,
-            font=("Ubuntu", 10),
-            bg=T("bg_widget"), fg=T("fg"),
-            activebackground="#2980b9", activeforeground="white",
-            relief="flat", bd=1)
-        self.btn_menu.config(menu=self.menu_tools)
-
-        self.menu_tools.add_command(
-            label=_("menu_schedule"),
-            command=self.apri_schedulazione)
-        self.menu_tools.add_command(
-            label=_("menu_disk"),
-            command=self.analizza_disco)
-        self.menu_tools.add_command(
-            label=_("menu_stats"),
-            command=self.mostra_statistiche)
-        self.menu_tools.add_separator()
-        self.menu_tools.add_command(
-            label=_("menu_shred"),
-            command=self.apri_shred)
-        self.menu_tools.add_separator()
-        self.menu_tools.add_command(
-            label=_("menu_clamav"),
-            command=self.apri_scansione_clamav)
-        
-        # --- Esegui Pulizia (pulsante principale) ---
-        self.btn_esegui = tk.Button(
-            frame_btn, text=_("btn_run"),
-            font=("Ubuntu", 12, "bold"),
-            bg="#27ae60", fg="white",
-            activebackground="#2ecc71", activeforeground="white",
-            relief="flat", width=20, height=2,
-            cursor="hand2",
-            command=self.avvia_pulizia)
-        self.btn_esegui.pack(side=tk.LEFT, padx=6)
-
-        # --- Guida ---
-        self.btn_guida = tk.Button(
-            frame_btn, text=_("btn_help_short"),
-            font=("Ubuntu", 11, "bold"),
-            bg="#8e44ad", fg="white",
-            activebackground="#9b59b6", activeforeground="white",
-            relief="flat", width=8, height=2,
-            cursor="hand2",
-            command=self.apri_guida)
-        self.btn_guida.pack(side=tk.LEFT, padx=4)
-
-        # --- Esci ---
-        self.btn_esci = tk.Button(
-            frame_btn, text=_("btn_exit_short"),
-            font=("Ubuntu", 11, "bold"),
-            bg="#c0392b", fg="white",
-            activebackground="#e74c3c", activeforeground="white",
-            relief="flat", width=8, height=2,
-            cursor="hand2",
-            command=self.esci)
-        self.btn_esci.pack(side=tk.LEFT, padx=4)
-
+        self.frame_actions = tk.Frame(self.root, bg=T("bg"))
+        self.frame_actions.pack(fill=tk.X, padx=20, pady=(4, 12))
+        self.btn_home = tk.Button(
+            self.frame_actions, text=_("menu_home"),
+            font=("Ubuntu", 9, "bold"), bg=T("bg_widget"), fg=T("fg"),
+            activebackground=T("accent"), activeforeground=T("bg"),
+            relief="flat", cursor="hand2",
+            command=lambda: self._mostra_pagina("home"))
+        self.lbl_stato = tk.Label(
+            self.frame_actions, text="", font=("Ubuntu", 9),
+            bg=T("bg"), fg=T("fg_muted"))
+        self.btn_azione = tk.Button(
+            self.frame_actions, text="", font=("Ubuntu", 11, "bold"),
+            bg="#27ae60", fg="white", activebackground="#2ecc71",
+            activeforeground="white", relief="flat", padx=16, pady=9,
+            cursor="hand2", command=self._esegui_azione_pagina)
+        self.btn_esegui = self.btn_azione
+        self._mostra_pagina(self.current_page)
 
         # Report rimosso dalla finestra principale (vedi _mostra_report_finale)
+
+    def _crea_pagina_info(self, pagina):
+        frame = tk.Frame(self.page_host, bg=T("bg"))
+        self.page_tools[pagina] = frame
+
+    def _prepara_pagina_strumento(self, pagina, titolo, descrizione=None):
+        frame = self.page_tools[pagina]
+        for widget in frame.winfo_children():
+            widget.destroy()
+        tk.Label(frame, text=_(titolo), font=("Ubuntu", 17, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 5))
+        if descrizione:
+            tk.Label(frame, text=_(descrizione), font=("Ubuntu", 9),
+                     bg=T("bg"), fg=T("fg_muted"), wraplength=700,
+                     justify="center").pack(padx=20, pady=(0, 8))
+        return frame
+
+    def _costruisci_pagina_strumento(self, pagina):
+        renderer = {
+            "schedule": self.apri_schedulazione,
+            "disk": self.analizza_disco,
+            "stats": self.mostra_statistiche,
+            "shred": self.apri_shred,
+            "clamav": self.apri_scansione_clamav,
+        }
+        renderer[pagina]()
+        self.pages_built.add(pagina)
+
+    def _mostra_pagina(self, pagina):
+        pagine = {
+            "home": self.page_home,
+            "cleanup": self.cleanup_canvas,
+            **self.page_tools,
+        }
+        if pagina not in pagine:
+            return
+        for frame in pagine.values():
+            frame.pack_forget()
+        self.cleanup_scrollbar.pack_forget()
+        if pagina == "cleanup":
+            self.cleanup_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+            self.cleanup_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        else:
+            pagine[pagina].pack(fill=tk.BOTH, expand=True)
+        self.current_page = pagina
+        self.btn_azione.config(state=tk.NORMAL)
+        if pagina in self.page_tools and pagina not in self.pages_built:
+            self._costruisci_pagina_strumento(pagina)
+        if pagina == "clamav" and (
+                not CLAMAV_AVAILABLE or self.clamav_scansione_in_corso):
+            self.btn_azione.config(state=tk.DISABLED)
+
+        if pagina == "home":
+            self.btn_home.pack_forget()
+            self.lbl_stato.config(text=_("page_status_home"))
+            self.btn_azione.config(
+                text=_("page_action_home"),
+                bg="#2980b9", activebackground="#3498db")
+        elif pagina == "cleanup":
+            self.btn_home.pack(side=tk.LEFT)
+            self.lbl_stato.config(text=_("page_status_cleanup"))
+            self.btn_azione.config(
+                text=_("page_action_cleanup"),
+                bg="#27ae60", activebackground="#2ecc71")
+        else:
+            self.btn_home.pack(side=tk.LEFT)
+            self.lbl_stato.config(text=_("page_status_tool"))
+            action_labels = {
+                "schedule": "page_action_schedule",
+                "disk": "page_action_disk",
+                "stats": "page_action_stats",
+                "shred": "page_action_shred",
+                "clamav": "page_action_clamav",
+            }
+            self.btn_azione.config(
+                text=_(action_labels[pagina]),
+                bg="#2980b9", activebackground="#3498db")
+        self.lbl_stato.pack(side=tk.LEFT, padx=12, expand=True)
+        self.btn_azione.pack(side=tk.RIGHT)
+
+    def _esegui_azione_pagina(self):
+        azioni = {
+            "schedule": self.apri_schedulazione,
+            "disk": self.analizza_disco,
+            "stats": self.mostra_statistiche,
+            "shred": self.apri_shred,
+            "clamav": self.apri_scansione_clamav,
+        }
+        if self.current_page == "home":
+            self._mostra_pagina("cleanup")
+        elif self.current_page == "cleanup":
+            self.avvia_pulizia()
+        elif self.current_page in self.page_actions:
+            self.page_actions[self.current_page]()
 
     def _crea_gruppo_opt(self, parent, titolo, icona, default_open=False):
         """Crea un gruppo collassabile di opzioni."""
@@ -1244,43 +1481,19 @@ class PuliziaApp:
 
     def _refresh_tema(self):
         """Riapplica il tema a tutti i widget."""
-        # Distruggi e ricrea l'interfaccia
+        self._ricostruisci_ui()
+
+    def _ricostruisci_ui(self):
         for widget in self.root.winfo_children():
             widget.destroy()
-
-        # Reset stato
-        self.report_lines_backup = list(self.report_lines)
-
-        # Ricostruisci
         self._build_ui()
         self.root.configure(bg=T("bg"))
-
-        # Ripristina report
-        if self.report_lines_backup:
-            self.txt_report.config(state=tk.NORMAL)
-            self.txt_report.insert(tk.END,
-                                   "\n".join(self.report_lines_backup) + "\n")
-            self.txt_report.see(tk.END)
-            self.txt_report.config(state=tk.DISABLED)
-            self.btn_salva.config(state=tk.NORMAL)
-            self.btn_copia.config(state=tk.NORMAL)
 
     def _cambia_lingua(self, event=None):
         global CURRENT_LANG
         CURRENT_LANG = self.lang_var.get()
-        self.lbl_titolo.config(text=_("app_title"))
-        self.lbl_sottotitolo.config(text=f"{_('subtitle')}  |  v{APP_VERSION}")
-        self.frame_opt.config(text=_("options_title"))
-        for key, cb in self.checkbuttons.items():
-            cb.config(text=_(key))
-        self.lbl_titolo.config(text=_("app_title"))
-        self.lbl_sottotitolo.config(text=f"{_('subtitle')}  |  v{APP_VERSION}")
-        self.frame_opt.config(text=_("options_title"))
-        self.btn_menu.config(text=_("btn_tools"))
-        self.btn_esegui.config(text=_("btn_run"))
-        self.btn_guida.config(text=_("btn_help_short"))
-        self.btn_esci.config(text=_("btn_exit_short"))
-        self.lbl_stato.config(text=_("status_ready"))
+        salva_settings(lang=CURRENT_LANG)
+        self._ricostruisci_ui()
 
     def _avvia_poller_coda(self):
         try:
@@ -2238,23 +2451,23 @@ class PuliziaApp:
     # SHRED - CANCELLAZIONE SICURA
     # ------------------------------------------------------------------
     def apri_shred(self):
-        """Apre la finestra dello strumento Shred."""
-        win = tk.Toplevel(self.root)
-        win.title(_("shred_title"))
-        win.geometry("700x580")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-        win.grab_set()
+        """Mostra lo strumento Shred nella finestra principale."""
+        win = self._prepara_pagina_strumento(
+            "shred", "shred_title", "shred_desc")
+        self.shred_mode_var = tk.StringVar(value="file")
+        self.page_actions["shred"] = lambda: self._shred_esegui(
+            self.shred_mode_var.get())
 
-        # --- Header ---
-        tk.Label(win, text=_("shred_title"),
-                 font=("Ubuntu", 15, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 4))
-
-        tk.Label(win, text=_("shred_desc"),
-                 font=("Ubuntu", 9, "italic"),
-                 bg=T("bg"), fg=T("fg_muted"),
-                 justify="center", wraplength=650).pack(pady=(0, 10))
+        frame_mode = tk.Frame(win, bg=T("bg"))
+        frame_mode.pack(fill=tk.X, padx=20, pady=4)
+        for modo, chiave in (("file", "shred_mode_file"),
+                             ("dir", "shred_mode_dir")):
+            tk.Radiobutton(
+                frame_mode, text=_(chiave), variable=self.shred_mode_var,
+                value=modo, font=("Ubuntu", 10, "bold"),
+                bg=T("bg"), fg=T("fg"), selectcolor=T("select_bg"),
+                activebackground=T("bg"), activeforeground=T("accent"),
+                cursor="hand2").pack(side=tk.LEFT, padx=8)
 
         # --- Sezione: file singolo ---
         frame_file = tk.LabelFrame(
@@ -2273,6 +2486,8 @@ class PuliziaApp:
             font=("Ubuntu", 10), bg=T("bg_text"), fg=T("fg"),
             insertbackground=T("fg"), relief="flat", bd=3)
         entry_path.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
+        entry_path.bind(
+            "<FocusIn>", lambda event: self.shred_mode_var.set("file"))
 
         tk.Button(frame_file_inner, text=_("shred_browse"),
                   font=("Ubuntu", 9, "bold"),
@@ -2298,6 +2513,8 @@ class PuliziaApp:
             font=("Ubuntu", 10), bg=T("bg_text"), fg=T("fg"),
             insertbackground=T("fg"), relief="flat", bd=3)
         entry_dir.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
+        entry_dir.bind(
+            "<FocusIn>", lambda event: self.shred_mode_var.set("dir"))
 
         tk.Button(frame_dir_inner, text=_("shred_browse"),
                   font=("Ubuntu", 9, "bold"),
@@ -2375,36 +2592,6 @@ class PuliziaApp:
             relief="flat", height=6)
         self.shred_log.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)
 
-        # --- Pulsanti azione ---
-        frame_btn = tk.Frame(win, bg=T("bg"))
-        frame_btn.pack(pady=10)
-
-        self.btn_shred_file = tk.Button(
-            frame_btn, text=_("shred_btn_file"),
-            font=("Ubuntu", 10, "bold"),
-            bg="#c0392b", fg="white", activebackground="#e74c3c",
-            activeforeground="white", relief="flat",
-            cursor="hand2", width=18, height=2,
-            command=lambda: self._shred_esegui("file", win))
-        self.btn_shred_file.pack(side=tk.LEFT, padx=4)
-
-        self.btn_shred_dir = tk.Button(
-            frame_btn, text=_("shred_btn_dir"),
-            font=("Ubuntu", 10, "bold"),
-            bg="#c0392b", fg="white", activebackground="#e74c3c",
-            activeforeground="white", relief="flat",
-            cursor="hand2", width=18, height=2,
-            command=lambda: self._shred_esegui("dir", win))
-        self.btn_shred_dir.pack(side=tk.LEFT, padx=4)
-
-        tk.Button(frame_btn, text=_("shred_close"),
-                  font=("Ubuntu", 10, "bold"),
-                  bg="#7f8c8d", fg="white", relief="flat",
-                  cursor="hand2", width=12, height=2,
-                  command=win.destroy).pack(side=tk.LEFT, padx=4)
-
-        win.bind("<Escape>", lambda e: win.destroy())
-
     def _shred_browse_file(self):
         """Apre dialog per selezionare un file."""
         percorso = filedialog.askopenfilename(
@@ -2428,7 +2615,7 @@ class PuliziaApp:
         except Exception:
             pass
 
-    def _shred_esegui(self, modo, finestra):
+    def _shred_esegui(self, modo):
         """Esegue lo shred su file o directory."""
         # Verifica che shred esista
         if not shutil.which("shred"):
@@ -2482,18 +2669,16 @@ class PuliziaApp:
         except Exception:
             pass
 
-        # Disabilita pulsanti
-        self.btn_shred_file.config(state=tk.DISABLED)
-        self.btn_shred_dir.config(state=tk.DISABLED)
+        self.btn_azione.config(state=tk.DISABLED)
 
         # Esegui in thread separato
         threading.Thread(
             target=self._shred_worker,
-            args=(modo, percorso, finestra),
+            args=(modo, percorso),
             daemon=True
         ).start()
 
-    def _shred_worker(self, modo, percorso, finestra):
+    def _shred_worker(self, modo, percorso):
         """Worker thread per lo shred."""
         try:
             passes = self.shred_passes_var.get()
@@ -2577,8 +2762,7 @@ class PuliziaApp:
             self._shred_log(f"\n❌ ERRORE: {e}")
         finally:
             try:
-                self.btn_shred_file.config(state=tk.NORMAL)
-                self.btn_shred_dir.config(state=tk.NORMAL)
+                self.btn_azione.config(state=tk.NORMAL)
             except Exception:
                 pass
 
@@ -2835,14 +3019,9 @@ class PuliziaApp:
         self._log(f"   ✅ {rimossi} cartelle rimosse")
 
     def analizza_disco(self):
-        win = tk.Toplevel(self.root)
-        win.title(_("disk_title"))
-        win.geometry("660x580")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
+        win = self._prepara_pagina_strumento(
+            "disk", "disk_title", "overview_disk_desc")
 
-        tk.Label(win, text=_("disk_title"), font=("Ubuntu", 15, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 5))
         lbl_stato = tk.Label(win, text=_("disk_analyzing"),
                              font=("Ubuntu", 10, "italic"),
                              bg=T("bg"), fg=T("accent"))
@@ -2862,40 +3041,11 @@ class PuliziaApp:
         txt.insert(tk.END, f"{_('disk_path'):<45} {_('disk_size'):>12}\n")
         txt.insert(tk.END, "-" * 60 + "\n")
 
-        def analizza():
-            home = os.path.expanduser("~")
-            percorsi = [
-                ("/var/log", "/var/log"),
-                ("/var/cache/apt", "/var/cache/apt"),
-                ("/var/cache", "/var/cache"),
-                ("/var/lib/snapd", "/var/lib/snapd"),
-                ("/var/lib/docker", "/var/lib/docker"),
-                ("/usr/lib", "/usr/lib"),
-                ("/usr/share", "/usr/share"),
-                ("/opt", "/opt"),
-                (f"{home}/.cache", "~/.cache"),
-                (f"{home}/.local/share/Trash", "~/.local/share/Trash"),
-                (f"{home}/Downloads", "~/Downloads"),
-                (f"{home}/.mozilla", "~/.mozilla"),
-                (f"{home}/.config/google-chrome", "~/.config/google-chrome"),
-                (f"{home}/.config/BraveSoftware", "~/.config/BraveSoftware"),
-                ("/tmp", "/tmp"),
-                ("/snap", "/snap"),
-            ]
-            risultati = []
-            for percorso, etichetta in percorsi:
-                if not os.path.exists(percorso):
-                    continue
-                try:
-                    r = subprocess.run(["du", "-sb", percorso],
-                                       capture_output=True, text=True,
-                                       timeout=60)
-                    if r.returncode == 0:
-                        size = int(r.stdout.split()[0])
-                        risultati.append((etichetta, size))
-                except Exception:
-                    pass
-            risultati.sort(key=lambda x: x[1], reverse=True)
+        def mostra_risultati(risultati):
+            txt.delete("1.0", tk.END)
+            txt.insert(tk.END, f"{_('disk_path'):<45} "
+                               f"{_('disk_size'):>12}\n")
+            txt.insert(tk.END, "-" * 60 + "\n")
             for etichetta, size in risultati:
                 txt.insert(tk.END, f"{etichetta:<45} "
                                    f"{self._bytes_a_human(size):>12}\n")
@@ -2905,70 +3055,101 @@ class PuliziaApp:
                                f"{self._bytes_a_human(totale):>12}\n")
             lbl_stato.config(text=_("disk_done"), fg=T("success"))
 
-        threading.Thread(target=analizza, daemon=True).start()
-        tk.Button(win, text=_("disk_close"), font=("Ubuntu", 10, "bold"),
-                  bg="#7f8c8d", fg="white", relief="flat", width=14,
-                  cursor="hand2", command=win.destroy).pack(pady=10)
+        def analizza():
+            lbl_stato.config(text=_("disk_analyzing"), fg=T("accent"))
+            txt.delete("1.0", tk.END)
+
+            def worker():
+                home = os.path.expanduser("~")
+                percorsi = [
+                    ("/var/log", "/var/log"),
+                    ("/var/cache/apt", "/var/cache/apt"),
+                    ("/var/cache", "/var/cache"),
+                    ("/var/lib/snapd", "/var/lib/snapd"),
+                    ("/var/lib/docker", "/var/lib/docker"),
+                    ("/usr/lib", "/usr/lib"),
+                    ("/usr/share", "/usr/share"),
+                    ("/opt", "/opt"),
+                    (f"{home}/.cache", "~/.cache"),
+                    (f"{home}/.local/share/Trash", "~/.local/share/Trash"),
+                    (f"{home}/Downloads", "~/Downloads"),
+                    (f"{home}/.mozilla", "~/.mozilla"),
+                    (f"{home}/.config/google-chrome", "~/.config/google-chrome"),
+                    (f"{home}/.config/BraveSoftware", "~/.config/BraveSoftware"),
+                    ("/tmp", "/tmp"),
+                    ("/snap", "/snap"),
+                ]
+                risultati = []
+                for percorso, etichetta in percorsi:
+                    if not os.path.exists(percorso):
+                        continue
+                    try:
+                        r = subprocess.run(["du", "-sb", percorso],
+                                           capture_output=True, text=True,
+                                           timeout=60)
+                        if r.returncode == 0:
+                            size = int(r.stdout.split()[0])
+                            risultati.append((etichetta, size))
+                    except Exception:
+                        pass
+                risultati.sort(key=lambda x: x[1], reverse=True)
+                self.root.after(
+                    0, lambda: mostra_risultati(risultati)
+                    if win.winfo_exists() else None)
+
+            threading.Thread(target=worker, daemon=True).start()
+
+        self.page_actions["disk"] = analizza
+        analizza()
 
     # ------------------------------------------------------------------
     # CLAMAV - SCANSIONE ANTIVIRUS
     # ------------------------------------------------------------------
     def apri_scansione_clamav(self):
-        """Mostra un popup per scegliere cosa scansionare."""
+        """Mostra le opzioni antivirus nella pagina principale."""
+        win = self._prepara_pagina_strumento(
+            "clamav", "clamav_title", "overview_clamav_desc")
         if not CLAMAV_AVAILABLE:
-            messagebox.showerror(
-                _("error_title"),
-                _("clamav_library_missing"))
+            tk.Label(win, text=_("clamav_library_missing"),
+                     font=("Ubuntu", 10), bg=T("bg"), fg=T("error"),
+                     wraplength=650, justify="left").pack(
+                         padx=25, pady=20, anchor="w")
+            self.page_actions["clamav"] = lambda: None
+            self.btn_azione.config(state=tk.DISABLED)
             return
 
-        win = tk.Toplevel(self.root)
-        win.title(_("clamav_title"))
-        win.geometry("420x280")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-        win.grab_set()
-        win.resizable(False, False)
-        win.update_idletasks()
-        self.root.update_idletasks()
-        rx = self.root.winfo_rootx()
-        ry = self.root.winfo_rooty()
-        rw = self.root.winfo_width()
-        rh = self.root.winfo_height()
-        ww = win.winfo_reqwidth()
-        wh = win.winfo_reqheight()
-        x = rx + (rw - ww) // 2
-        y = ry + (rh - wh) // 2
-        win.geometry(f"+{x}+{y}")
-
-        tk.Label(win, text=_("clamav_title"),
-                 font=("Ubuntu", 14, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(15, 10))
         tk.Label(win, text=_("clamav_choose"),
                  font=("Ubuntu", 11),
-                 bg=T("bg"), fg=T("fg")).pack(pady=5)
+                 bg=T("bg"), fg=T("fg")).pack(pady=8)
 
-        frame_btn = tk.Frame(win, bg=T("bg"))
-        frame_btn.pack(pady=10)
+        frame_path = tk.Frame(win, bg=T("bg_widget"))
+        frame_path.pack(fill=tk.X, padx=25, pady=8)
+        self.clamav_path_var = tk.StringVar()
+        tk.Entry(
+            frame_path, textvariable=self.clamav_path_var,
+            font=("Ubuntu", 10), bg=T("bg_text"), fg=T("fg"),
+            insertbackground=T("fg"), relief="flat", bd=3).pack(
+                side=tk.LEFT, fill=tk.X, expand=True, padx=8, pady=8)
 
         def scan_file():
-            win.destroy()
             percorso = filedialog.askopenfilename(title=_("clamav_file"))
             if percorso:
-                self._avvia_scansione(percorso)
+                self.clamav_path_var.set(percorso)
 
         def scan_dir():
-            win.destroy()
             percorso = filedialog.askdirectory(title=_("clamav_dir"))
             if percorso:
-                self._avvia_scansione(percorso)
+                self.clamav_path_var.set(percorso)
 
         def scan_home():
-            win.destroy()
             home = os.path.expanduser("~")
             if messagebox.askyesno(_("confirm_title"),
                                    _("clamav_confirm_home", home)):
+                self.clamav_path_var.set(home)
                 self._avvia_scansione(home)
 
+        frame_btn = tk.Frame(win, bg=T("bg"))
+        frame_btn.pack(pady=10)
         tk.Button(frame_btn, text=_("clamav_file"),
                   font=("Ubuntu", 10, "bold"),
                   bg="#3498db", fg="white", relief="flat",
@@ -2985,47 +3166,27 @@ class PuliziaApp:
                   cursor="hand2", width=25, height=1,
                   command=scan_home).pack(pady=4)
 
-        tk.Button(win, text=_("clamav_cancel"),
-                  font=("Ubuntu", 10),
-                  bg="#7f8c8d", fg="white", relief="flat",
-                  cursor="hand2", width=15,
-                  command=win.destroy).pack(pady=10)
+        self.page_actions["clamav"] = self._scansiona_percorso_selezionato
+
+    def _scansiona_percorso_selezionato(self):
+        percorso = self.clamav_path_var.get().strip()
+        if not percorso:
+            messagebox.showwarning(_("clamav_title"), _("clamav_no_path"))
+            return
+        self._avvia_scansione(percorso)
 
     def _avvia_scansione(self, percorso):
-        """Avvia la scansione in un thread separato con popup di progresso."""
+        """Avvia la scansione mostrando il progresso nella pagina principale."""
         if not os.path.exists(percorso):
             messagebox.showerror(_("error_title"),
                                  _("clamav_path_not_exists", percorso))
             return
 
-        # Crea popup di progresso (simile a quello della pulizia)
-        win = tk.Toplevel(self.root)
-        win.title(_("clamav_scanning"))
-        win.geometry("500x205")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-        win.grab_set()
-        win.resizable(False, False)
-        win.protocol("WM_DELETE_WINDOW", lambda: None)
-        win.update_idletasks()
-        self.root.update_idletasks()
-        rx = self.root.winfo_rootx()
-        ry = self.root.winfo_rooty()
-        rw = self.root.winfo_width()
-        rh = self.root.winfo_height()
-        ww = win.winfo_reqwidth()
-        wh = win.winfo_reqheight()
-        x = rx + (rw - ww) // 2
-        y = ry + (rh - wh) // 2
-        win.geometry(f"+{x}+{y}")
-
-        tk.Label(win, text=_("clamav_scanning"),
-                 font=("Ubuntu", 14, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(15, 5))
+        win = self._prepara_pagina_strumento("clamav", "clamav_scanning")
         tk.Label(win, text=_("clamav_scan_path", percorso),
                  font=("Ubuntu", 9),
                  bg=T("bg"), fg=T("fg_muted"),
-                 wraplength=460).pack(pady=(0, 5))
+                 wraplength=650).pack(pady=(0, 8))
 
         lbl_count = tk.Label(win, text=_("clamav_scanned", 0),
                              font=("Ubuntu", 11, "bold"),
@@ -3039,9 +3200,11 @@ class PuliziaApp:
         lbl_file.pack(pady=(0, 5))
 
         progress = ttk.Progressbar(win, orient="horizontal",
-                                   length=420, mode="indeterminate")
-        progress.pack(pady=10, padx=30, fill=tk.X)
+                                   length=520, mode="indeterminate")
+        progress.pack(pady=10, padx=40, fill=tk.X)
         progress.start(10)
+        self.clamav_scansione_in_corso = True
+        self.btn_azione.config(state=tk.DISABLED)
 
         # Thread worker
         def worker():
@@ -3054,11 +3217,9 @@ class PuliziaApp:
                     cd.ping()
                 except Exception as e:
                     error_message = str(e)
-                    self.root.after(0, lambda: (
-                        win.destroy(),
-                        messagebox.showerror(_("error_title"),
-                                             _("clamav_error_conn", error_message))
-                    ))
+                    self.root.after(
+                        0, lambda msg=error_message: self._errore_scansione_clamav(
+                            _("clamav_error_conn", msg), progress))
                     return
 
                 infected = []
@@ -3073,10 +3234,11 @@ class PuliziaApp:
                         return
                     last_progress_update = now
                     filename = os.path.basename(target) or target
-                    self.root.after(0, lambda c=count, n=filename: (
-                        lbl_count.config(text=_("clamav_scanned", c)),
-                        lbl_file.config(text=_("clamav_current_file", n))
-                    ))
+                    self.root.after(
+                        0, lambda c=count, n=filename: (
+                            lbl_count.config(text=_("clamav_scanned", c)),
+                            lbl_file.config(text=_("clamav_current_file", n))
+                        ) if win.winfo_exists() else None)
 
                 def scan_file(target):
                     nonlocal count, skipped
@@ -3118,43 +3280,47 @@ class PuliziaApp:
                         for f in files:
                             scan_file(os.path.join(root_dir, f))
 
-                self.root.after(0, lambda: (
-                    win.destroy(),
-                    self._mostra_risultati_clamav(
-                        infected, count, skipped, percorso)
-                ))
+                self.root.after(
+                    0, lambda: self._completa_scansione_clamav(
+                        progress, infected, count, skipped, percorso))
             except Exception as e:
                 error_message = str(e)
                 debug_log(f"Errore scansione antivirus: {e}")
-                self.root.after(0, lambda msg=error_message: (
-                    win.destroy(),
-                    messagebox.showerror(_("error_title"), msg)
-                ))
+                self.root.after(
+                    0, lambda msg=error_message: self._errore_scansione_clamav(
+                        msg, progress))
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _mostra_risultati_clamav(self, infected, count, skipped, percorso):
-        """Mostra il popup con i risultati della scansione."""
-        win = tk.Toplevel(self.root)
-        win.title(_("clamav_results_title"))
-        win.geometry("650x480")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-        win.update_idletasks()
-        self.root.update_idletasks()
-        rx = self.root.winfo_rootx()
-        ry = self.root.winfo_rooty()
-        rw = self.root.winfo_width()
-        rh = self.root.winfo_height()
-        ww = win.winfo_reqwidth()
-        wh = win.winfo_reqheight()
-        x = rx + (rw - ww) // 2
-        y = ry + (rh - wh) // 2
-        win.geometry(f"+{x}+{y}")
+    def _completa_scansione_clamav(
+            self, progress, infected, count, skipped, percorso):
+        try:
+            progress.stop()
+        except tk.TclError:
+            pass
+        self._mostra_risultati_clamav(infected, count, skipped, percorso)
 
-        tk.Label(win, text=_("clamav_results_title"),
-                 font=("Ubuntu", 15, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 5))
+    def _errore_scansione_clamav(self, messaggio, progress):
+        try:
+            progress.stop()
+        except tk.TclError:
+            pass
+        self.clamav_scansione_in_corso = False
+        win = self._prepara_pagina_strumento(
+            "clamav", "clamav_title", "overview_clamav_desc")
+        tk.Label(win, text=messaggio, font=("Ubuntu", 10),
+                 bg=T("bg"), fg=T("error"), wraplength=650,
+                 justify="left").pack(padx=25, pady=15, anchor="w")
+        self.page_actions["clamav"] = self._scansiona_percorso_selezionato
+        self.btn_azione.config(state=tk.NORMAL)
+
+    def _mostra_risultati_clamav(self, infected, count, skipped, percorso):
+        """Mostra i risultati nella pagina principale."""
+        self.clamav_scansione_in_corso = False
+        self.btn_azione.config(state=tk.NORMAL)
+        win = self._prepara_pagina_strumento(
+            "clamav", "clamav_results_title", "overview_clamav_desc")
+
         tk.Label(win, text=_("clamav_scanned", count),
                  font=("Ubuntu", 10),
                  bg=T("bg"), fg=T("fg_muted")).pack()
@@ -3194,17 +3360,13 @@ class PuliziaApp:
             win.clipboard_clear()
             win.clipboard_append(txt.get("1.0", tk.END))
             messagebox.showinfo(_("confirm_title"), _("clamav_copied"))
+        self.page_actions["clamav"] = self._scansiona_percorso_selezionato
 
         tk.Button(frame_btn, text=_("clamav_copy"),
                   font=("Ubuntu", 10, "bold"),
                   bg="#8e44ad", fg="white", relief="flat",
                   cursor="hand2", width=15,
                   command=copia).pack(side=tk.LEFT, padx=5)
-        tk.Button(frame_btn, text=_("clamav_close"),
-                  font=("Ubuntu", 10, "bold"),
-                  bg="#7f8c8d", fg="white", relief="flat",
-                  cursor="hand2", width=15,
-                  command=win.destroy).pack(side=tk.LEFT, padx=5)
 
     # ------------------------------------------------------------------
     # STATISTICHE STORICHE
@@ -3246,26 +3408,17 @@ class PuliziaApp:
             return []
 
     def mostra_statistiche(self):
-        """Mostra la finestra delle statistiche con grafico."""
+        """Mostra le statistiche nella pagina principale."""
         pulizie = self._carica_statistiche()
-
-        win = tk.Toplevel(self.root)
-        win.title(_("stats_title"))
-        win.geometry("900x650")
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-
-        tk.Label(win, text=_("stats_title"), font=("Ubuntu", 15, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(12, 6))
+        win = self._prepara_pagina_strumento(
+            "stats", "stats_title", "overview_stats_desc")
+        self.page_actions["stats"] = self.mostra_statistiche
 
         if not pulizie:
             tk.Label(win, text=_("stats_no_data"),
                      font=("Ubuntu", 12),
                      bg=T("bg"), fg=T("fg_muted"),
-                     justify="center").pack(expand=True, pady=50)
-            tk.Button(win, text=_("stats_close"), font=("Ubuntu", 10, "bold"),
-                      bg="#7f8c8d", fg="white", relief="flat", width=14,
-                      cursor="hand2", command=win.destroy).pack(pady=15)
+                     justify="center").pack(expand=True, pady=30)
             return
 
         # --- Statistiche riassuntive ---
@@ -3304,7 +3457,7 @@ class PuliziaApp:
             from matplotlib.figure import Figure
             from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-            fig = Figure(figsize=(9, 3.5), dpi=100, facecolor="#2c3e50")
+            fig = Figure(figsize=(7, 3.2), dpi=100, facecolor="#2c3e50")
             ax = fig.add_subplot(111, facecolor="#1c2833")
 
             # Mostra ultime 20 pulizie
@@ -3351,8 +3504,7 @@ class PuliziaApp:
                 os.remove(STATS_FILE)
                 messagebox.showinfo(_("stats_title"),
                                     "✅ Statistiche azzerate")
-                win.destroy()
-                self.mostra_statistiche()
+                self._costruisci_pagina_strumento("stats")
             except Exception as e:
                 messagebox.showerror(_("error_title"), str(e))
 
@@ -3361,14 +3513,6 @@ class PuliziaApp:
                   bg="#c0392b", fg="white", relief="flat", width=18,
                   height=2, cursor="hand2",
                   command=azzera).pack(side=tk.LEFT, padx=5)
-
-        tk.Button(frame_btn, text=_("stats_close"),
-                  font=("Ubuntu", 10, "bold"),
-                  bg="#7f8c8d", fg="white", relief="flat", width=14,
-                  height=2, cursor="hand2",
-                  command=win.destroy).pack(side=tk.LEFT, padx=5)
-
-        win.bind("<Escape>", lambda e: win.destroy())
 
     def salva_report(self):
         if not self.report_lines:
@@ -3524,19 +3668,8 @@ class PuliziaApp:
 
     def apri_schedulazione(self):
         cron_file = "/etc/cron.d/pulizia-ubuntu"
-        win = tk.Toplevel(self.root)
-        win.title(_("sched_title"))
-        win.configure(bg=T("bg"))
-        win.transient(self.root)
-        win.grab_set()
-        win.resizable(False, False)
-        win.minsize(560, 620)
-
-        tk.Label(win, text=_("sched_title"), font=("Ubuntu", 15, "bold"),
-                 bg=T("bg"), fg=T("fg")).pack(pady=(15, 5))
-        tk.Label(win, text=_("sched_desc"), font=("Ubuntu", 9, "italic"),
-                 bg=T("bg"), fg=T("fg_muted"),
-                 justify="center").pack(pady=(0, 10))
+        win = self._prepara_pagina_strumento(
+            "schedule", "sched_title", "sched_desc")
 
         fs = tk.LabelFrame(win, text=" " + _("sched_service_title") + " ",
                            font=("Ubuntu", 10, "bold"),
@@ -3694,7 +3827,7 @@ class PuliziaApp:
                 expr = f"0 {ora} 1 * *"
             if not self._assicura_sudo():
                 return
-            self._installa_cron(expr, win)
+            self._installa_cron(expr, None)
 
         def rimuovi():
             if not os.path.exists(cron_file):
@@ -3706,31 +3839,15 @@ class PuliziaApp:
                 return
             if not self._assicura_sudo():
                 return
-            self._rimuovi_cron(win)
+            self._rimuovi_cron(None)
 
+        self.page_actions["schedule"] = salva
         fbt = tk.Frame(win, bg=T("bg"))
         fbt.pack(pady=10)
-        tk.Button(fbt, text=_("sched_save"), font=("Ubuntu", 10, "bold"),
-                  bg="#27ae60", fg="white", relief="flat", width=14,
-                  height=2, cursor="hand2", command=salva).pack(
-            side=tk.LEFT, padx=4)
         tk.Button(fbt, text=_("sched_remove"), font=("Ubuntu", 10, "bold"),
                   bg="#c0392b", fg="white", relief="flat", width=14,
                   height=2, cursor="hand2", command=rimuovi).pack(
             side=tk.LEFT, padx=4)
-        tk.Button(fbt, text=_("sched_close"), font=("Ubuntu", 10),
-                  bg="#7f8c8d", fg="white", relief="flat", width=10,
-                  height=2, cursor="hand2", command=win.destroy).pack(
-            side=tk.LEFT, padx=4)
-
-        win.update_idletasks()
-        win.geometry("")
-        win.update_idletasks()
-        larg = max(win.winfo_reqwidth(), 560)
-        alt = max(win.winfo_reqheight(), 620)
-        sw = win.winfo_screenwidth()
-        sh = win.winfo_screenheight()
-        win.geometry(f"{larg}x{alt}+{(sw-larg)//2}+{(sh-alt)//2}")
 
     def _installa_cron(self, espressione, finestra):
         script_content = r'''#!/bin/bash
@@ -3808,7 +3925,10 @@ echo "" >> "$LOG"
             return
         messagebox.showinfo(_("sched_ok_title"),
                             _("sched_ok_msg", espressione))
-        finestra.destroy()
+        if finestra is None:
+            self._costruisci_pagina_strumento("schedule")
+        else:
+            finestra.destroy()
 
     def _rimuovi_cron(self, finestra):
         ok, out = self._esegui_comando(
@@ -3817,7 +3937,10 @@ echo "" >> "$LOG"
         if ok:
             messagebox.showinfo(_("sched_removed_title"),
                                 _("sched_removed_msg"))
-            finestra.destroy()
+            if finestra is None:
+                self._costruisci_pagina_strumento("schedule")
+            else:
+                finestra.destroy()
         else:
             messagebox.showerror(_("error_title"), out)
 
@@ -3833,9 +3956,10 @@ echo "" >> "$LOG"
     def _set_pulsanti(self, abilitato):
         stato = tk.NORMAL if abilitato else tk.DISABLED
         self.btn_esegui.config(state=stato)
-        self.btn_esci.config(state=stato)
         self.btn_menu.config(state=stato)
-        self.btn_guida.config(state=stato)
+        self.btn_menu_help.config(state=stato)
+        self.btn_menu_app.config(state=stato)
+        self.btn_home.config(state=stato)
 
     def esci(self):
         if self.in_esecuzione:
