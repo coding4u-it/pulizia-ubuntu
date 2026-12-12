@@ -9,6 +9,7 @@ from datetime import datetime
 import sys
 import os
 import time
+import webbrowser
 
 try:
     import clamdpy
@@ -288,7 +289,14 @@ TRANSLATIONS = {
         "menu_cleanup": "⚙️  Opzioni di pulizia",
         "menu_help": "❓  Aiuto",
         "menu_app": "☰  Applicazione",
+        "menu_credits": "ℹ️  Crediti",
         "menu_exit": "✖  Esci",
+        "credits_title": "Crediti",
+        "credits_version": "Versione",
+        "credits_developer": "Sviluppatore: in4matika",
+        "credits_repository": "Repository GitHub",
+        "credits_website": "Sito web",
+        "browser_open_error": "Impossibile aprire il link nel browser.",
         "menu_home": "🏠  Panoramica",
         "home_title": "Benvenuto in Pulizia Ubuntu",
         "home_desc": "Scegli uno strumento per iniziare. Puoi cambiare selezione in qualsiasi momento.",
@@ -589,7 +597,14 @@ TRANSLATIONS = {
         "menu_cleanup": "⚙️  Cleanup options",
         "menu_help": "❓  Help",
         "menu_app": "☰  Application",
+        "menu_credits": "ℹ️  Credits",
         "menu_exit": "✖  Exit",
+        "credits_title": "Credits",
+        "credits_version": "Version",
+        "credits_developer": "Developer: in4matika",
+        "credits_repository": "GitHub repository",
+        "credits_website": "Website",
+        "browser_open_error": "Unable to open the link in a browser.",
         "menu_home": "🏠  Overview",
         "home_title": "Welcome to Ubuntu Cleanup",
         "home_desc": "Choose a tool to get started. You can change your selection at any time.",
@@ -1126,6 +1141,9 @@ class PuliziaApp:
             self.btn_menu_app, tearoff=0, font=("Ubuntu", 10),
             bg=T("bg_widget"), fg=T("fg"),
             activebackground=T("accent"), activeforeground=T("bg"))
+        self.menu_app.add_command(
+            label=_("menu_credits"), command=self.mostra_crediti)
+        self.menu_app.add_separator()
         self.menu_app.add_command(label=_("menu_exit"), command=self.esci)
         self.btn_menu_app.config(menu=self.menu_app)
 
@@ -3660,6 +3678,52 @@ class PuliziaApp:
         y = ry + (rh - wh) // 2
         win.geometry(f"{ww}x{wh}+{x}+{y}")
         win.focus_set()
+
+    def mostra_crediti(self):
+        win = tk.Toplevel(self.root)
+        win.title(_("credits_title"))
+        win.configure(bg=T("bg"))
+        win.transient(self.root)
+        win.resizable(False, False)
+
+        tk.Label(win, text=_("credits_title"),
+                 font=("Ubuntu", 16, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=(18, 12))
+        tk.Label(win, text=f"{_('credits_version')}: {APP_VERSION}",
+                 font=("Ubuntu", 10),
+                 bg=T("bg"), fg=T("fg")).pack(pady=4)
+        tk.Label(win, text=_("credits_developer"),
+                 font=("Ubuntu", 10, "bold"),
+                 bg=T("bg"), fg=T("fg")).pack(pady=4)
+
+        for label, url in (
+                (_("credits_repository"),
+                 "https://github.com/coding4u-it/pulizia-ubuntu"),
+                (_("credits_website"), "https://in4matika.helioho.st")):
+            link = tk.Label(
+                win, text=label, font=("Ubuntu", 10, "underline"),
+                bg=T("bg"), fg=T("accent"), cursor="hand2")
+            link.pack(pady=4)
+            link.bind(
+                "<Button-1>",
+                lambda event, target=url: self._apri_link_esterno(target))
+
+        tk.Button(
+            win, text=_("stats_close"), font=("Ubuntu", 9, "bold"),
+            bg="#7f8c8d", fg="white", relief="flat", cursor="hand2",
+            command=win.destroy).pack(pady=(12, 16))
+
+        win.update_idletasks()
+        larg, alt = win.winfo_reqwidth(), win.winfo_reqheight()
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - larg) // 2
+        y = self.root.winfo_rooty() + (self.root.winfo_height() - alt) // 2
+        win.geometry(f"{larg}x{alt}+{x}+{y}")
+
+    def _apri_link_esterno(self, url):
+        if not webbrowser.open_new_tab(url):
+            messagebox.showerror(
+                _("error_title"),
+                f"{url}\n\n{_('browser_open_error')}")
 
     def _cron_service_attivo(self):
         try:
