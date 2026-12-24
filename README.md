@@ -1,6 +1,6 @@
 # 🧹 Ubuntu Cleanup
 
-> 🇮🇹 [Leggi in italiano](README.md)
+> 🇮🇹 [Leggi in italiano](README.it.md)
 
 <div align="center">
 
