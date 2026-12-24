@@ -1,6 +1,6 @@
 # 🧹 Pulizia Ubuntu
 
-> 🌍 [Read this in English](README.en.md)
+> 🌍 [Read this in English](README.md)
 
 <div align="center">
 
